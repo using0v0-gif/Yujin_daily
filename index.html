@@ -741,6 +741,8 @@
     align-items:flex-end;
     justify-content:center;
     pointer-events:none;
+    visibility:hidden;
+    transition:visibility 0s linear .34s;
   }
 
   .scrim{
@@ -770,7 +772,11 @@
     will-change:transform;
   }
 
-  .layer[data-open="true"]{pointer-events:auto;}
+  .layer[data-open="true"]{
+    pointer-events:auto;
+    visibility:visible;
+    transition:visibility 0s linear 0s;
+  }
 
   .layer[data-open="true"] .scrim{opacity:1;}
   .layer[data-open="true"] .sheet{transform:translateY(0);}
@@ -809,6 +815,15 @@
   }
 
   .sheet-x:active{background:#EDE7E0;}
+
+  .sheet-x:focus-visible,
+  .pin:focus-visible,
+  .tab:focus-visible,
+  .sum-head:focus-visible,
+  .digest button:focus-visible{
+    outline:2px solid #D9A8BC;
+    outline-offset:2px;
+  }
 
   .sheet-scroll{
     flex:1 1 auto;
