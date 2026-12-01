@@ -4,13 +4,25 @@
 <meta charset="utf-8">
 <!--
   유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
-  매일 브리핑 때 갱신할 값
-  · 스냅샷 날짜  : .snap 의 12.01 / .sec 의 12.01 기준 / hero 상태 칩
-  · 날씨        : .w-big / .w-feel / .metric / .bar-row b / .st.w
-  · 부산        : 각 .day 의 [data-dday] · .day-title · .tag · .day-note
-  · 올영세일    : .oy-period / .oy-big / .caution
-  · 메모        : .memo li
-  [data-dday] 는 실제 날짜(YYYY-MM-DD)를 두면 D-day 숫자를 스크립트가 자동 계산한다.
+
+  매일 아침 브리핑 때 갱신할 곳 — 같은 값이 여러 자리에 있으니 전부 같이 고칠 것
+  · 스냅샷 날짜(12.01)
+      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.01 09:43 기준'
+  · 날씨(잠실동)
+      hero .st.w('잠실 7°C · 나쁨') · pin[data-part=weather] 라벨('날씨 7°C')
+      요약카드 .w-temp-sm / .w-meta / .tags  ·  패널 .w-big / .w-feel / .metric / .bar i / .bar-row b / .block-note
+  · 부산 일정
+      hero .st.t · 탭·핀의 [data-dday]  ·  요약카드 .mini 3개(.mini-date / .mini-title / .mini-w)
+      패널 .day 3개([data-dday] / .day-title / .tag / .day-note)
+      [data-dday] 에 실제 날짜(YYYY-MM-DD)를 넣으면 D- 숫자는 스크립트가 계산한다.
+  · 올영세일
+      hero .st.o  ·  요약카드 .oy-period / .oy-big / .caution  ·  패널 .oy-period / .oy-big / .caution
+  · 메모·라떼
+      요약카드 .memo-sm li 3개  ·  패널 .memo li 3개  ·  .p-meta '메모 3개'
+  · 브리핑 패널 .digest 의 각 줄 요약 문구와 .brief-state 의 시각
+
+  디자인: 크림(#F7F3EC) 바탕 + 화이트 카드(radius 22~24px) · 핑크(#E86A9A) 포인트 · 다크 칩(#1E1E1E)
+  핀 좌표: .pin 의 top/left %(이미지 기준 중심점) — room-map.png 프레임이 바뀌면 같이 수정
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
