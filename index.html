@@ -3,39 +3,46 @@
 <head>
 <meta charset="utf-8">
 <!--
-  유진의 하루 · 오늘의 브리핑 대시보드 (단일 파일 · 외부 리소스 없음)
-  매일 07:13 브리핑 때 아래 값만 갱신하면 됩니다.
-  · 날짜·시각 : .date / .updated
-  · 날씨      : .now-top / .temp / .feels / .range-row b / .pill.warn / .mask
-  · 부산 일정 : 각 .trip 의 .dday[data-date] · .trip-when · .trip-title · .tag · .trip-note
-                (data-date 를 실제 날짜로 두면 D-day 숫자는 스크립트가 자동 계산)
-  · 체크·메모 : .oy(올영세일) / .caution(유출 주의) / .memo
+  유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
+  매일 브리핑 때 갱신할 값
+  · 스냅샷 날짜  : .snap 의 12.01 / .sec 의 12.01 기준 / hero 상태 칩
+  · 날씨        : .w-big / .w-feel / .metric / .bar-row b / .st.w
+  · 부산        : 각 .day 의 [data-dday] · .day-title · .tag · .day-note
+  · 올영세일    : .oy-period / .oy-big / .caution
+  · 메모        : .memo li
+  [data-dday] 는 실제 날짜(YYYY-MM-DD)를 두면 D-day 숫자를 스크립트가 자동 계산한다.
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="유진의 하루">
-<meta name="theme-color" content="#FCF9F7">
+<meta name="apple-mobile-web-app-title" content="유진의 방">
+<meta name="theme-color" content="#F7F3EC">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="유진의 방 느낌으로 만든 오늘의 브리핑 대시보드">
-<title>유진의 하루 · 오늘의 브리핑</title>
+<meta name="description" content="유진의 방 3D 룸 맵 — 핀을 누르면 오늘 챙길 파트가 열리는 브리핑 대시보드">
+<title>Yujin's Room · 유진의 방</title>
 <style>
   :root{
-    --cream:#FCF9F7;
-    --white:#FFFFFF;
-    --pink:#F8BBD0;
-    --pink-deep:#F48FB1;
-    --pink-soft:#FFF1F5;
-    --sky:#B3E5FC;
-    --sky-soft:#EDF9FF;
-    --ink:#1F1F1F;
-    --muted:#8B8079;
-    --line:#EFE3E8;
-    --warn:#B3403A;
-    --warn-bg:#FFE9E3;
-    --warn-line:#F7C7BE;
-    --radius:20px;
+    --cream:#F7F3EC;
+    --card:#FFFFFF;
+    --ink:#1E1E1E;
+    --ink-soft:#3D3833;
+    --muted:#8E8279;
+    --faint:#B3A79B;
+    --line:rgba(0,0,0,.06);
+    --pink:#F7A9C6;
+    --pink-deep:#E86A9A;
+    --pink-soft:#FFF1F6;
+    --peach:#FFC6A8;
+    --red:#D9483C;
+    --red-soft:#FFEDE8;
+    --green:#3F8259;
+    --green-soft:#EBF6EE;
+    --blue:#2C6E8A;
+    --blue-soft:#ECF7FC;
+    --shadow:0 10px 28px rgba(74,58,44,.07);
+    --shadow-sm:0 5px 16px rgba(74,58,44,.06);
+    --r:22px;
   }
 
   *,*::before,*::after{box-sizing:border-box;}
@@ -43,410 +50,480 @@
   html{
     -webkit-text-size-adjust:100%;
     background:var(--cream);
+    scroll-behavior:smooth;
   }
+  html.locked,html.locked body{overflow:hidden;}
 
   body{
-    margin:0 auto;
-    max-width:100%;
-    min-height:100vh;
-    background-color:var(--cream);
-    background-image:
-      radial-gradient(circle at 10% -8%, rgba(248,187,208,.42), transparent 46%),
-      radial-gradient(circle at 96% 2%, rgba(179,229,252,.40), transparent 40%),
-      radial-gradient(circle at 50% 108%, rgba(255,241,245,.9), transparent 45%);
-    background-repeat:no-repeat;
+    margin:0;
     color:var(--ink);
+    background:radial-gradient(120% 55% at 50% -8%, #FFFBF5 0%, #F7F3EC 52%, #F7F3EC 100%) no-repeat;
+    background-attachment:fixed;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic",sans-serif;
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
 
+  button{font:inherit;}
+
   .app{
     max-width:440px;
     margin:0 auto;
-    padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 28px);
-    display:flex;
-    flex-direction:column;
-    gap:14px;
+    padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 34px);
   }
 
   /* ---------- header ---------- */
-  .hero{margin:0 2px;}
-
-  .hero-top{
+  .top{
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:8px;
+    margin:0 2px 15px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
     gap:10px;
+    min-width:0;
   }
 
-  .date{
-    margin:0;
-    font-size:12.5px;
-    font-weight:800;
-    letter-spacing:.09em;
-    color:var(--muted);
-  }
-
-  .date .dow{color:var(--pink-deep);}
-
-  .cow-badge{
+  .mark{
     flex:0 0 auto;
-    width:36px;
-    height:36px;
-    border-radius:50%;
-    background-color:var(--white);
-    border:1.5px solid var(--ink);
-    background-image:
-      radial-gradient(circle at 27% 31%, var(--ink) 0 4.8px, transparent 5.3px),
-      radial-gradient(circle at 69% 23%, var(--ink) 0 3.2px, transparent 3.7px),
-      radial-gradient(circle at 73% 67%, var(--ink) 0 5.6px, transparent 6.1px),
-      radial-gradient(circle at 29% 73%, var(--ink) 0 2.9px, transparent 3.4px);
-    box-shadow:2px 2px 0 var(--pink);
+    width:46px;
+    height:46px;
+    border-radius:15px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(150deg,#F9B4CD 0%,#EE7BA6 62%,#E2648F 100%);
+    color:#FFF;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:0;
+    line-height:1;
+    box-shadow:0 8px 18px rgba(232,106,154,.32), inset 0 1px 0 rgba(255,255,255,.55);
   }
 
-  h1{
-    margin:8px 0 0;
-    font-size:22px;
-    line-height:1.28;
+  .brand-txt{min-width:0;}
+
+  .brand h1{
+    margin:0;
+    font-size:clamp(18px,4.9vw,20.5px);
+    font-weight:800;
+    letter-spacing:-.035em;
+    line-height:1.15;
+    white-space:nowrap;
+  }
+
+  .brand p{
+    margin:2px 0 0;
+    font-size:clamp(10px,2.7vw,11px);
+    font-weight:700;
+    letter-spacing:-.015em;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .brand p b{font-weight:800;color:#6E6157;}
+
+  .snap{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:7px 10px;
+    border-radius:999px;
+    background:#F4EBDD;
+    border:1px solid rgba(0,0,0,.05);
+    font-size:clamp(8.4px,2.2vw,9.8px);
+    font-weight:800;
+    letter-spacing:.1em;
+    color:#8D7A63;
+    white-space:nowrap;
+  }
+
+  .snap i{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#C69A5F;
+  }
+
+  /* ---------- chips ---------- */
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin:0 -14px 14px;
+    padding:2px 14px 4px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-padding-left:14px;
+  }
+
+  .tabs::-webkit-scrollbar{display:none;}
+
+  .tab{
+    flex:0 0 auto;
+    appearance:none;
+    -webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:9px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#FFF;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(74,58,44,.05);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+
+  .tab:active{transform:scale(.97);}
+
+  .tab.is-active{
+    background:#1E1E1E;
+    border-color:#1E1E1E;
+    color:#FFF;
+    box-shadow:0 6px 16px rgba(30,30,30,.22);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:19px 18px 17px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:#FFF;
+    box-shadow:var(--shadow);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-62%;
+    right:-26%;
+    width:86%;
+    height:150%;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(255,196,164,.72) 0%, rgba(255,214,226,.5) 38%, rgba(255,255,255,0) 68%);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.19em;
+    color:#A28C77;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:15px;
+    height:2px;
+    border-radius:2px;
+    background:#C9B49B;
+  }
+
+  .hero h2{
+    position:relative;
+    margin:9px 0 0;
+    font-size:clamp(20px,5.5vw,23px);
+    font-weight:800;
+    line-height:1.42;
+    letter-spacing:-.045em;
+    color:#201D1A;
+  }
+
+  .hl{
+    padding:0 3px;
+    border-radius:4px;
+    background:linear-gradient(180deg, transparent 44%, rgba(255,193,163,.9) 44%, rgba(255,193,163,.9) 95%, transparent 95%);
+  }
+
+  .hero .sub{
+    position:relative;
+    margin:9px 0 0;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:-.02em;
+    color:#8A7F76;
+  }
+
+  .status{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:14px 0 0;
+  }
+
+  .st{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:5px 10px;
+    border:1px solid rgba(0,0,0,.045);
+    border-radius:999px;
+    background:#FBF6EF;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:#5A4F46;
+    white-space:nowrap;
+  }
+
+  .st i{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    flex:0 0 auto;
+  }
+
+  .st.w i{background:#E4574C;}
+  .st.t i{background:#D79A3E;}
+  .st.o i{background:#E45BA0;}
+
+  /* ---------- room map ---------- */
+  .map-card{
+    margin-top:13px;
+    padding:15px 13px 13px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:#FFF;
+    box-shadow:var(--shadow);
+  }
+
+  .map-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin:1px 3px 11px;
+  }
+
+  .map-head h2{
+    margin:0;
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:.14em;
+    color:#A08A74;
+  }
+
+  .map-head span{
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:#B8AB9D;
+  }
+
+  .map{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    background:#F4EBE1;
+    isolation:isolate;
+  }
+
+  .map img{
+    display:block;
+    width:100%;
+    height:auto;
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+
+  .pin{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:6px 11px;
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:999px;
+    background:#FFF;
+    color:#2A2622;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.2;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(64,44,28,.22);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+
+  .pin::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border-radius:999px;
+  }
+
+  .pin:active{
+    transform:translate(-50%,-50%) scale(.94);
+    box-shadow:0 3px 10px rgba(64,44,28,.24);
+  }
+
+  .pin .dot{
+    position:absolute;
+    top:-3px;
+    right:-3px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#E4574C;
+    box-shadow:0 0 0 2px #FFF;
+  }
+
+  .pin .dot::after{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:50%;
+    border:1.5px solid rgba(228,87,76,.45);
+    animation:ping 2.6s ease-out infinite;
+  }
+
+  @keyframes ping{
+    0%{transform:scale(.7);opacity:.9;}
+    70%{transform:scale(1.9);opacity:0;}
+    100%{transform:scale(1.9);opacity:0;}
+  }
+
+  .pin:nth-of-type(1){animation:pinIn .5s .10s both;}
+  .pin:nth-of-type(2){animation:pinIn .5s .18s both;}
+  .pin:nth-of-type(3){animation:pinIn .5s .26s both;}
+  .pin:nth-of-type(4){animation:pinIn .5s .34s both;}
+  .pin:nth-of-type(5){animation:pinIn .5s .42s both;}
+
+  @keyframes pinIn{
+    from{opacity:0;transform:translate(-50%,-50%) translateY(6px) scale(.96);}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  }
+
+  /* ---------- section / summary ---------- */
+  .sec{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin:22px 3px 10px;
+  }
+
+  .sec h2{
+    margin:0;
+    font-size:15.5px;
     font-weight:800;
     letter-spacing:-.035em;
   }
 
-  h1 .accent{color:var(--pink-deep);}
-
-  .updated{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    margin:8px 0 0;
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--muted);
-  }
-
-  .dot{
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:var(--pink-deep);
-    box-shadow:0 0 0 3px var(--pink-soft);
-  }
-
-  .checkline{
-    height:9px;
-    margin:14px 0 0;
-    border-radius:999px;
-    border:1.5px solid var(--ink);
-    background-color:var(--white);
-    background-image:repeating-conic-gradient(var(--ink) 0% 25%, var(--white) 0% 50%);
-    background-size:9px 9px;
-    opacity:.92;
-  }
-
-  /* ---------- cards ---------- */
-  .card{
-    background:var(--white);
-    border:1.5px solid var(--pink);
-    border-radius:var(--radius);
-    padding:15px 16px 16px;
-    box-shadow:0 6px 18px rgba(244,143,177,.14);
-  }
-
-  .card-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin-bottom:11px;
-  }
-
-  .card-head h2{
-    margin:0;
-    font-size:13.5px;
-    font-weight:800;
-    letter-spacing:-.015em;
-  }
-
-  .place{
-    flex:0 0 auto;
+  .sec span{
     font-size:10.5px;
-    font-weight:800;
-    color:var(--ink);
-    background:var(--pink-soft);
-    border:1px solid var(--pink);
-    border-radius:999px;
-    padding:3px 9px;
-  }
-
-  /* ---------- weather ---------- */
-  .weather{
-    border-color:var(--ink);
-    box-shadow:4px 4px 0 var(--pink);
-    padding-bottom:13px;
-  }
-
-  .weather-main{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-  }
-
-  .now{min-width:0;}
-
-  .now-top{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:11.5px;
-    font-weight:800;
-    color:var(--muted);
-  }
-
-  .now-top .sun{flex:0 0 auto;}
-
-  .temp{
-    display:flex;
-    align-items:flex-start;
-    margin:3px 0 2px;
-    font-size:46px;
-    line-height:.98;
-    font-weight:800;
-    letter-spacing:-.06em;
-  }
-
-  .temp .unit{
-    font-size:17px;
-    font-weight:800;
-    margin:5px 0 0 3px;
-    letter-spacing:0;
-  }
-
-  .feels{
-    margin:0;
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--muted);
-  }
-
-  .range{
-    flex:0 0 auto;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:5px;
-    padding:9px 11px;
-    border-radius:14px;
-    background:var(--sky-soft);
-    border:1px solid #D6EDF9;
-  }
-
-  .range-row{
-    display:flex;
-    align-items:baseline;
-    gap:5px;
-    font-size:11px;
-    font-weight:700;
-    color:var(--muted);
-  }
-
-  .range-row b{
-    font-size:16px;
-    font-weight:800;
-    color:var(--ink);
-    letter-spacing:-.03em;
-  }
-
-  .range-bar{
-    width:52px;
-    height:5px;
-    border-radius:999px;
-    background:linear-gradient(90deg,var(--sky) 0%,var(--pink) 100%);
-  }
-
-  .rain{
-    margin:0;
-    font-size:10.5px;
-    font-weight:800;
-    color:#2F7D9B;
-  }
-
-  .dust{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:6px;
-    margin-top:13px;
-    padding-top:11px;
-    border-top:1.5px dashed var(--line);
-  }
-
-  .dust-label{
-    font-size:11px;
-    font-weight:800;
-    color:var(--muted);
-    margin-right:1px;
-  }
-
-  .pill{
-    font-size:11px;
-    font-weight:800;
-    padding:3px 8px;
-    border-radius:8px;
-    white-space:nowrap;
-  }
-
-  .pill.warn{
-    background:var(--warn-bg);
-    color:var(--warn);
-    border:1px solid var(--warn-line);
-  }
-
-  .mask{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin-top:10px;
-    padding:10px 12px;
-    border-radius:13px;
-    background:var(--pink-soft);
-    border:1.5px solid var(--pink);
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:-.01em;
-  }
-
-  .mask .grade{
-    flex:0 0 auto;
-    font-size:10.5px;
-    font-weight:800;
-    color:var(--warn);
-    background:var(--white);
-    border:1px solid var(--warn-line);
-    border-radius:999px;
-    padding:2px 8px;
-  }
-
-  .source{
-    margin:9px 0 0;
-    font-size:10px;
     font-weight:600;
-    color:#AA9E97;
-    text-align:right;
-    letter-spacing:.01em;
-  }
-
-  /* ---------- section label ---------- */
-  .section-label{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin:6px 2px -2px;
-  }
-
-  .section-label h2{
-    margin:0;
-    font-size:15px;
-    font-weight:800;
-    letter-spacing:-.03em;
-    display:flex;
-    align-items:center;
-    gap:7px;
-  }
-
-  .section-label h2::before{
-    content:"";
-    width:9px;
-    height:9px;
-    border-radius:3px;
-    background:var(--pink-deep);
-    box-shadow:2px 2px 0 rgba(31,31,31,.18);
-  }
-
-  .count{
-    flex:0 0 auto;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:.02em;
-    color:var(--pink-deep);
-    background:var(--pink-soft);
-    border:1px solid var(--pink);
-    border-radius:999px;
-    padding:2px 9px;
-  }
-
-  /* ---------- trip ---------- */
-  .trips{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
-
-  .trip{
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-    padding:12px 13px;
-    border-radius:18px;
-    border-color:var(--pink);
-    box-shadow:0 4px 12px rgba(244,143,177,.11);
-  }
-
-  .dday{
-    flex:0 0 auto;
-    width:50px;
-    height:50px;
-    border-radius:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--ink);
-    color:var(--white);
-    font-size:12.5px;
-    font-weight:800;
-    letter-spacing:-.02em;
+    color:var(--faint);
     white-space:nowrap;
   }
 
-  .trip.next{
-    background:linear-gradient(178deg,#FFF7FA 0%,var(--white) 72%);
+  .sum{
+    margin-bottom:10px;
+    padding:5px 14px 14px;
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    background:#FFF;
+    box-shadow:var(--shadow-sm);
   }
 
-  .trip.next .dday{
-    background:var(--pink-deep);
-    color:var(--ink);
-    box-shadow:inset 0 0 0 1.5px var(--ink);
-    width:50px;
+  .sum-head{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    width:100%;
+    margin:0;
+    padding:10px 0 7px;
+    border:0;
+    background:none;
+    color:inherit;
+    text-align:left;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
   }
 
-  .trip-body{
+  .sum-head:active{opacity:.7;}
+
+  .sum-ico{
+    flex:0 0 auto;
+    font-size:16px;
+    line-height:1;
+  }
+
+  .sum-tit{
     flex:1 1 auto;
     min-width:0;
-  }
-
-  .trip-when{
-    margin:0;
-    font-size:10.5px;
-    font-weight:800;
-    letter-spacing:.04em;
-    color:var(--muted);
-  }
-
-  .trip-when .wk{color:var(--pink-deep);}
-
-  .trip-title{
-    margin:1px 0 7px;
-    font-size:14.5px;
+    font-size:13px;
     font-weight:800;
     letter-spacing:-.025em;
-    line-height:1.3;
   }
 
-  .trip-meta{
+  .sum-tit em{
+    margin-left:5px;
+    font-style:normal;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    color:var(--faint);
+  }
+
+  .sum-go{
+    flex:0 0 auto;
+    margin-left:2px;
+    font-size:16px;
+    font-weight:700;
+    line-height:1;
+    color:#CBBDAD;
+  }
+
+  .w-row{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin:0 0 9px;
+  }
+
+  .w-temp-sm{
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:-.05em;
+    line-height:1;
+  }
+
+  .w-meta{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:#7E7269;
+    line-height:1.4;
+  }
+
+  .tags{
     display:flex;
     flex-wrap:wrap;
     gap:5px;
@@ -454,61 +531,109 @@
   }
 
   .tag{
-    font-size:11px;
-    font-weight:800;
     padding:3px 8px;
+    border:1px solid #ECE2DA;
     border-radius:8px;
-    background:#F8F4F2;
+    background:#F8F4F0;
     color:#5D534D;
-    border:1px solid #ECE2DD;
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
     white-space:nowrap;
   }
 
-  .tag.dry{
-    background:#EAF7EF;
-    color:#2C7A4E;
-    border-color:#CCE9D8;
+  .tag.warn{
+    border-color:#F6D2C9;
+    background:var(--red-soft);
+    color:var(--red);
+  }
+
+  .tag.ok{
+    border-color:#D3E9DA;
+    background:var(--green-soft);
+    color:var(--green);
   }
 
   .tag.wet{
-    background:var(--sky-soft);
-    color:#1B6C8C;
-    border-color:#C9E8F6;
+    border-color:#CFE9F5;
+    background:var(--blue-soft);
+    color:var(--blue);
   }
 
-  .trip-note{
-    margin:7px 0 0;
-    font-size:11px;
+  .mini{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:8px 0;
+    border-top:1px dashed #EFE6DD;
+  }
+
+  .mini:first-of-type{border-top:0;padding-top:2px;}
+
+  .mini-d{
+    flex:0 0 auto;
+    width:42px;
+    padding:4px 0;
+    border-radius:10px;
+    background:#F6EFE7;
+    color:#6A5B4D;
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    text-align:center;
+  }
+
+  .mini.next .mini-d{background:#1E1E1E;color:#FFF;}
+
+  .mini-txt{flex:1 1 auto;min-width:0;}
+
+  .mini-date{
+    display:block;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:var(--faint);
+  }
+
+  .mini-title{
+    display:block;
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:-.025em;
+    line-height:1.3;
+  }
+
+  .mini-w{
+    flex:0 0 auto;
+    font-size:10px;
     font-weight:700;
-    color:var(--muted);
+    letter-spacing:-.02em;
+    color:#7E7269;
+    text-align:right;
+    line-height:1.35;
   }
 
-  /* ---------- check cards ---------- */
-  .oy{
-    border-color:var(--ink);
-    background:linear-gradient(158deg,#FFF7FA 0%,var(--white) 62%);
-    box-shadow:4px 4px 0 var(--sky);
-  }
+  .mini-w b{display:block;font-weight:800;color:#2A2622;}
 
-  .oy-line{
+  .oy-row{
     display:flex;
     align-items:baseline;
     gap:7px;
-    flex-wrap:wrap;
-    margin:0;
+    margin:0 0 4px;
   }
 
   .oy-period{
-    font-size:11.5px;
+    font-size:11px;
     font-weight:700;
-    color:var(--muted);
+    letter-spacing:-.02em;
+    color:#7E7269;
   }
 
   .oy-big{
-    margin:2px 0 12px;
-    font-size:19px;
+    margin:0 0 11px;
+    font-size:21px;
     font-weight:800;
-    letter-spacing:-.04em;
+    letter-spacing:-.045em;
   }
 
   .oy-big b{color:var(--pink-deep);}
@@ -521,55 +646,434 @@
     min-height:46px;
     padding:12px 14px;
     border-radius:14px;
-    background:var(--ink);
-    color:var(--white);
-    font-size:13px;
+    background:#1E1E1E;
+    color:#FFF;
+    font-size:12.5px;
     font-weight:800;
-    letter-spacing:-.01em;
+    letter-spacing:-.02em;
     text-decoration:none;
     -webkit-tap-highlight-color:transparent;
     transition:transform .12s ease, opacity .12s ease;
   }
 
-  .btn:active{transform:scale(.98);opacity:.92;}
+  .btn:active{transform:scale(.985);opacity:.92;}
 
   .btn svg{flex:0 0 auto;}
 
-  .chip{
-    flex:0 0 auto;
-    font-size:10.5px;
-    font-weight:800;
-    color:var(--ink);
-    background:var(--pink);
-    border:1px solid var(--ink);
-    border-radius:999px;
-    padding:2px 8px;
-  }
-
   .caution{
+    display:flex;
+    align-items:flex-start;
+    gap:7px;
+    margin-top:9px;
+    padding:11px 12px;
+    border:1px solid #F5D6CC;
+    border-radius:13px;
     background:#FFF8F4;
-    border-color:var(--warn-line);
-    box-shadow:0 6px 16px rgba(179,64,58,.09);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    line-height:1.45;
+    color:#8B6A5F;
   }
 
-  .caution .card-head h2{font-size:13px;line-height:1.35;}
+  .caution b{color:var(--red);font-weight:800;}
 
-  .caution p{
+  .memo-sm{
+    list-style:none;
     margin:0;
-    font-size:11.5px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .memo-sm li{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:-.025em;
+    line-height:1.4;
+    color:#3E3733;
+  }
+
+  .memo-sm .b{
+    flex:0 0 auto;
+    width:6px;
+    height:6px;
+    margin-top:6px;
+    border-radius:50%;
+    background:var(--pink);
+    box-shadow:0 0 0 2.5px var(--pink-soft);
+  }
+
+  .memo-sm em{
+    display:block;
+    font-style:normal;
+    font-size:10px;
     font-weight:600;
-    color:#7C6A63;
-    line-height:1.5;
+    color:var(--faint);
+    letter-spacing:-.01em;
   }
 
-  .caution .warn-mark{
-    color:var(--warn);
+  footer{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin:20px 0 0;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.01em;
+    color:#AE9F92;
+    text-align:center;
+  }
+
+  footer .heart{color:var(--pink-deep);}
+
+  /* ---------- bottom sheet ---------- */
+  .layer{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    pointer-events:none;
+  }
+
+  .scrim{
+    position:absolute;
+    inset:0;
+    background:rgba(30,25,21,.44);
+    opacity:0;
+    transition:opacity .3s ease;
+    -webkit-backdrop-filter:blur(2px);
+    backdrop-filter:blur(2px);
+  }
+
+  .sheet{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:440px;
+    max-height:88vh;
+    max-height:88dvh;
+    margin:0 auto;
+    border-radius:26px 26px 0 0;
+    background:#FFF;
+    box-shadow:0 -14px 40px rgba(40,30,20,.22);
+    transform:translateY(103%);
+    transition:transform .34s cubic-bezier(.22,.9,.26,1);
+    will-change:transform;
+  }
+
+  .layer[data-open="true"]{pointer-events:auto;}
+
+  .layer[data-open="true"] .scrim{opacity:1;}
+  .layer[data-open="true"] .sheet{transform:translateY(0);}
+
+  .sheet-top{
+    position:relative;
+    flex:0 0 auto;
+    padding:9px 16px 2px;
+    touch-action:none;
+  }
+
+  .grip{
+    display:block;
+    width:40px;
+    height:4px;
+    margin:0 auto;
+    border-radius:999px;
+    background:#E7DFD6;
+  }
+
+  .sheet-x{
+    position:absolute;
+    top:6px;
+    right:12px;
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:#F5F1EC;
+    color:#8C8076;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .sheet-x:active{background:#EDE7E0;}
+
+  .sheet-scroll{
+    flex:1 1 auto;
+    min-height:0;
+    padding:4px 18px calc(env(safe-area-inset-bottom) + 22px);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+
+  .panel[hidden]{display:none;}
+
+  .p-head{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin:6px 0 16px;
+  }
+
+  .p-ico{
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    background:#FBF4EC;
+    font-size:20px;
+    line-height:1;
+  }
+
+  .p-head h2{
+    margin:0;
+    font-size:17px;
     font-weight:800;
+    letter-spacing:-.04em;
   }
 
-  .memo{border-color:var(--pink);}
+  .p-meta{
+    margin:2px 0 0;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:-.015em;
+    color:var(--faint);
+  }
 
-  .memo ul{
+  /* weather panel */
+  .w-hero{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:10px;
+    padding:16px 16px 14px;
+    border-radius:18px;
+    background:linear-gradient(150deg,#FFF6F1 0%,#FFFDFB 58%,#F4FAFF 100%);
+    border:1px solid #F7EBE2;
+  }
+
+  .w-big{
+    display:flex;
+    align-items:flex-start;
+    font-size:46px;
+    font-weight:800;
+    line-height:.92;
+    letter-spacing:-.06em;
+  }
+
+  .w-big span{
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:0;
+    margin:4px 0 0 2px;
+  }
+
+  .w-big em{
+    align-self:flex-end;
+    margin:0 0 4px 9px;
+    font-style:normal;
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:#6F645B;
+  }
+
+  .w-feel{
+    margin:7px 0 0;
+    font-size:10.5px;
+    font-weight:700;
+    color:#94877C;
+  }
+
+  .metric{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin:10px 0 0;
+  }
+
+  .metric div{
+    padding:10px 8px;
+    border-radius:13px;
+    background:#FBF7F2;
+    text-align:center;
+  }
+
+  .metric span{
+    display:block;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    color:var(--faint);
+  }
+
+  .metric b{
+    display:block;
+    margin-top:2px;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.03em;
+  }
+
+  .block{
+    margin:14px 0 0;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:16px;
+  }
+
+  .block-tit{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin:0 0 11px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+
+  .bar-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:8px;
+  }
+
+  .bar-row:last-of-type{margin-bottom:0;}
+
+  .bar-lab{
+    flex:0 0 38px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:#8C8076;
+  }
+
+  .bar{
+    flex:1 1 auto;
+    height:6px;
+    border-radius:999px;
+    background:#F1E9E1;
+    overflow:hidden;
+  }
+
+  .bar i{
+    display:block;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#F3C27E,#E4776A);
+  }
+
+  .bar-row b{
+    flex:0 0 auto;
+    min-width:22px;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    text-align:right;
+  }
+
+  .block-note{
+    margin:11px 0 0;
+    padding:9px 11px;
+    border-radius:11px;
+    background:var(--red-soft);
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--red);
+  }
+
+  .src{
+    margin:12px 0 0;
+    font-size:9.5px;
+    font-weight:600;
+    color:#B6A99C;
+    text-align:right;
+  }
+
+  /* trip panel */
+  .day{
+    display:flex;
+    gap:11px;
+    padding:13px;
+    margin-bottom:9px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#FFF;
+  }
+
+  .day.next{
+    border-color:#EDE2D6;
+    background:linear-gradient(160deg,#FFF8F3 0%,#FFF 70%);
+    box-shadow:0 6px 16px rgba(74,58,44,.05);
+  }
+
+  .day-d{
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    background:#F4EDE4;
+    color:#6A5B4D;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+  }
+
+  .day.next .day-d{
+    background:#1E1E1E;
+    color:#FFF;
+  }
+
+  .day-body{flex:1 1 auto;min-width:0;}
+
+  .day-date{
+    margin:0;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+    color:var(--faint);
+  }
+
+  .day-date span{color:var(--pink-deep);}
+
+  .day-title{
+    margin:1px 0 6px;
+    font-size:13.5px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.3;
+  }
+
+  .day-note{
+    margin:6px 0 0;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:#8C8076;
+  }
+
+  /* memo panel */
+  .memo{
     list-style:none;
     margin:0;
     padding:0;
@@ -581,228 +1085,671 @@
   .memo li{
     display:flex;
     align-items:flex-start;
-    gap:9px;
+    gap:10px;
+    padding:12px 13px;
+    border:1px solid var(--line);
+    border-radius:14px;
     font-size:12.5px;
-    font-weight:700;
-    letter-spacing:-.01em;
-    color:#3E3733;
-    line-height:1.45;
+    font-weight:800;
+    letter-spacing:-.025em;
+    line-height:1.4;
   }
 
-  .memo .bullet{
+  .memo li .b{
     flex:0 0 auto;
-    width:9px;
-    height:9px;
-    margin-top:4px;
+    width:7px;
+    height:7px;
+    margin-top:6px;
     border-radius:50%;
     background:var(--pink);
-    border:1.5px solid var(--pink-deep);
+    box-shadow:0 0 0 3px var(--pink-soft);
   }
 
-  .memo .sub{
+  .memo li em{
     display:block;
+    margin-top:2px;
+    font-style:normal;
     font-size:10.5px;
     font-weight:600;
-    color:var(--muted);
-    margin-top:1px;
+    color:var(--faint);
+    letter-spacing:-.01em;
   }
 
-  /* ---------- footer ---------- */
-  footer{
+  /* briefing panel */
+  .brief-state{
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:5px;
-    flex-wrap:wrap;
-    margin-top:8px;
-    font-size:10.5px;
-    font-weight:700;
-    color:#A89B94;
-    letter-spacing:.01em;
-    text-align:center;
+    gap:8px;
+    padding:12px 14px;
+    border:1px solid #F3E4D9;
+    border-radius:14px;
+    background:#FFF9F3;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:#6A5B4D;
   }
 
-  footer .heart{color:var(--pink-deep);font-size:11px;}
+  .brief-state i{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#4E8F6B;
+    box-shadow:0 0 0 3px rgba(78,143,107,.16);
+  }
 
-  @media (max-width:359px){
-    .app{padding-left:13px;padding-right:13px;}
-    h1{font-size:20px;}
-    .temp{font-size:41px;}
-    .range{padding:8px 9px;}
-    .trip{gap:9px;padding:11px;}
-    .dday{width:46px;height:46px;font-size:11.5px;}
+  .brief-state small{
+    margin-left:auto;
+    font-size:10px;
+    font-weight:700;
+    color:var(--faint);
+  }
+
+  .digest{
+    list-style:none;
+    margin:12px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .digest button{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:13px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#FFF;
+    text-align:left;
+    color:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .digest button:active{background:#FAF7F3;}
+
+  .digest .di{flex:0 0 auto;font-size:16px;line-height:1;}
+
+  .digest .dt{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+
+  .digest .dt em{
+    display:block;
+    margin-top:1px;
+    font-style:normal;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--faint);
+  }
+
+  .digest .dg{flex:0 0 auto;font-size:15px;color:#C9BCAE;}
+
+  @media (max-width:374px){
+    .pin{font-size:10.5px;padding:5px 9px;}
+    .pin .dot{width:7px;height:7px;}
+    .app{padding-left:11px;padding-right:11px;}
+    .tabs{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px;}
+    .hero{padding:17px 15px 15px;}
+    .mark{width:42px;height:42px;border-radius:14px;font-size:18px;}
+    .w-temp-sm{font-size:27px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+    html{scroll-behavior:auto;}
   }
 </style>
 </head>
 <body>
+
 <main class="app">
 
-  <!-- header -->
-  <header class="hero">
-    <div class="hero-top">
-      <p class="date">2026.12.01 <span class="dow">TUE</span></p>
-      <span class="cow-badge" aria-hidden="true"></span>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ㅈ</span>
+      <div class="brand-txt">
+        <h1>Yujin's Room</h1>
+        <p>재이 가동 중 · <b>4개 파트 대기</b></p>
+      </div>
     </div>
-    <h1>유진의 방 · <span class="accent">오늘의 브리핑</span></h1>
-    <p class="updated"><span class="dot" aria-hidden="true"></span>업데이트 07:13 KST</p>
-    <div class="checkline" aria-hidden="true"></div>
+    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.01</span>
   </header>
 
-  <!-- weather -->
-  <section class="card weather" aria-labelledby="weather-title">
-    <div class="card-head">
-      <h2 id="weather-title">오늘의 날씨</h2>
-      <span class="place">잠실동</span>
+  <nav class="tabs" aria-label="파트 바로가기">
+    <button class="tab is-active" type="button" data-part="room">🏠 내 방</button>
+    <button class="tab" type="button" data-part="weather">🌤️ 날씨</button>
+    <button class="tab" type="button" data-part="trip">🎣 부산 <span class="hide-past" data-dday="2026-12-04">D-3</span></button>
+    <button class="tab" type="button" data-part="olive">🛍️ 올영세일</button>
+    <button class="tab" type="button" data-part="memo">📝 메모</button>
+  </nav>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="eyebrow">WORKSPACE</span>
+    <h2 id="hero-title">유진, 오늘 챙길 <span class="hl">4개 파트</span>가<br>준비돼 있어요</h2>
+    <p class="sub">방 위 핀을 누르면 그 자리의 카드가 바로 열려요.</p>
+    <div class="status">
+      <span class="st w"><i aria-hidden="true"></i>잠실 7°C · 나쁨</span>
+      <span class="st t"><i aria-hidden="true"></i><span class="hide-past" data-dday="2026-12-04">D-3</span>&nbsp;부산 배낚시</span>
+      <span class="st o"><i aria-hidden="true"></i>올영세일 ~12/5</span>
     </div>
-
-    <div class="weather-main">
-      <div class="now">
-        <div class="now-top">
-          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.6" fill="#FFD36E" stroke="#1F1F1F" stroke-width="1.5"/>
-            <g stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round">
-              <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
-            </g>
-          </svg>
-          <span>맑음</span>
-        </div>
-        <p class="temp">7<span class="unit">°C</span></p>
-        <p class="feels">체감 6° · 강수확률 0%</p>
-      </div>
-
-      <div class="range">
-        <div class="range-row"><span>최저</span><b>3°</b></div>
-        <div class="range-bar" aria-hidden="true"></div>
-        <div class="range-row"><span>최고</span><b>12°</b></div>
-      </div>
-    </div>
-
-    <div class="dust">
-      <span class="dust-label">미세먼지</span>
-      <span class="pill warn">PM10 89</span>
-      <span class="pill warn">PM2.5 47</span>
-    </div>
-
-    <div class="mask">
-      <span>😷 마스크 챙기기</span>
-      <span class="grade">아침 나쁨</span>
-    </div>
-
-    <p class="source">&#xF8FF; Weather · AirKorea</p>
   </section>
 
-  <!-- busan d-day -->
-  <div class="section-label">
-    <h2>이번 주 부산</h2>
-    <span class="count" id="trip-count">D-3 · D-4 · D-5</span>
-  </div>
-
-  <div class="trips">
-    <article class="card trip next">
-      <span class="dday" data-date="2026-12-04">D-3</span>
-      <div class="trip-body">
-        <p class="trip-when">12/04 <span class="wk">금</span></p>
-        <p class="trip-title">송정 배낚시</p>
-        <p class="trip-meta">
-          <span class="tag">11~15°C</span>
-          <span class="tag dry">비 0%</span>
-        </p>
-        <p class="trip-note">새벽 쌀쌀함 주의</p>
-      </div>
-    </article>
-
-    <article class="card trip">
-      <span class="dday" data-date="2026-12-05">D-4</span>
-      <div class="trip-body">
-        <p class="trip-when">12/05 <span class="wk">토</span></p>
-        <p class="trip-title">서면 모임</p>
-        <p class="trip-meta">
-          <span class="tag">11~19°C</span>
-          <span class="tag wet">비 77%</span>
-        </p>
-        <p class="trip-note">저녁 강풍</p>
-      </div>
-    </article>
-
-    <article class="card trip">
-      <span class="dday" data-date="2026-12-06">D-5</span>
-      <div class="trip-body">
-        <p class="trip-when">12/06 <span class="wk">일</span></p>
-        <p class="trip-title">귀경길</p>
-        <p class="trip-meta">
-          <span class="tag wet">비 82~90%</span>
-        </p>
-        <p class="trip-note">우산 필수</p>
-      </div>
-    </article>
-  </div>
-
-  <!-- today check -->
-  <div class="section-label">
-    <h2>오늘의 체크</h2>
-    <span class="count">3</span>
-  </div>
-
-  <section class="card oy" aria-labelledby="oy-title">
-    <div class="card-head">
-      <h2 id="oy-title">🛍️ 올영세일</h2>
-      <span class="chip">3일째</span>
+  <section class="map-card" id="room-map" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title">YUJIN'S ROOM · 5 SPOTS</h2>
+      <span>핀을 눌러 이동</span>
     </div>
-    <p class="oy-line"><span class="oy-period">~12/05(토)까지</span></p>
+    <div class="map">
+      <picture>
+        <source srcset="./room-map.webp" type="image/webp">
+        <img src="./room-map.png" width="1254" height="1254" alt="유진의 방 3D 미니어처 — 창문, 아치 수납장, 책상과 재이, 침대와 카우 커튼, 러그 위의 라떼" decoding="async" fetchpriority="high">
+      </picture>
+
+      <button class="pin" type="button" data-part="weather" style="top:19%;left:37%" aria-haspopup="dialog">
+        <span aria-hidden="true">🌤️</span> 날씨 7°C<i class="dot" aria-hidden="true"></i>
+      </button>
+      <button class="pin" type="button" data-part="olive" style="top:46%;left:15%" aria-haspopup="dialog">
+        <span aria-hidden="true">🛍️</span> 올영세일<i class="dot" aria-hidden="true"></i>
+      </button>
+      <button class="pin" type="button" data-part="brief" style="top:57%;left:42%" aria-haspopup="dialog">
+        <span aria-hidden="true">🖥️</span> 브리핑<i class="dot" aria-hidden="true"></i>
+      </button>
+      <button class="pin" type="button" data-part="trip" style="top:34%;left:76%" aria-haspopup="dialog">
+        <span aria-hidden="true">🎣</span> 부산 <span class="hide-past" data-dday="2026-12-04">D-3</span><i class="dot" aria-hidden="true"></i>
+      </button>
+      <button class="pin" type="button" data-part="memo" style="top:83%;left:60%" aria-haspopup="dialog">
+        <span aria-hidden="true">🐶</span> 라떼·메모<i class="dot" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+
+  <div class="sec">
+    <h2>이번 주 주요 일정</h2>
+    <span>12.01 기준</span>
+  </div>
+
+  <article class="sum">
+    <button class="sum-head" type="button" data-part="weather" aria-haspopup="dialog">
+      <span class="sum-ico" aria-hidden="true">🌤️</span>
+      <span class="sum-tit">오늘 날씨<em>잠실동</em></span>
+      <span class="sum-go" aria-hidden="true">›</span>
+    </button>
+    <div class="w-row">
+      <span class="w-temp-sm">7°</span>
+      <span class="w-meta">맑음 · 체감 6°<br>최저 3° / 최고 12° · 강수 0%</span>
+    </div>
+    <div class="tags">
+      <span class="tag warn">미세먼지 나쁨</span>
+      <span class="tag">😷 마스크 챙기기</span>
+    </div>
+  </article>
+
+  <article class="sum">
+    <button class="sum-head" type="button" data-part="trip" aria-haspopup="dialog">
+      <span class="sum-ico" aria-hidden="true">🎣</span>
+      <span class="sum-tit">부산 배낚시<em>12/4~6</em></span>
+      <span class="sum-go" aria-hidden="true">›</span>
+    </button>
+
+    <div class="mini next">
+      <span class="mini-d" data-dday="2026-12-04">D-3</span>
+      <span class="mini-txt">
+        <span class="mini-date">12/04 금</span>
+        <span class="mini-title">송정 배낚시</span>
+      </span>
+      <span class="mini-w"><b>11~15°</b>비 0%</span>
+    </div>
+
+    <div class="mini">
+      <span class="mini-d" data-dday="2026-12-05">D-4</span>
+      <span class="mini-txt">
+        <span class="mini-date">12/05 토</span>
+        <span class="mini-title">서면 모임</span>
+      </span>
+      <span class="mini-w"><b>11~19°</b>비 77%</span>
+    </div>
+
+    <div class="mini">
+      <span class="mini-d" data-dday="2026-12-06">D-5</span>
+      <span class="mini-txt">
+        <span class="mini-date">12/06 일</span>
+        <span class="mini-title">귀경길</span>
+      </span>
+      <span class="mini-w"><b>비 82~90%</b>우산 필수</span>
+    </div>
+  </article>
+
+  <article class="sum">
+    <button class="sum-head" type="button" data-part="olive" aria-haspopup="dialog">
+      <span class="sum-ico" aria-hidden="true">🛍️</span>
+      <span class="sum-tit">올리브영 세일<em>올해 마지막</em></span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">3일째</span>
+      <span class="sum-go" aria-hidden="true">›</span>
+    </button>
+    <p class="oy-row"><span class="oy-period">11/29 ~ 12/5(토)</span></p>
     <p class="oy-big">최대 <b>70%</b></p>
     <a class="btn" href="https://www.oliveyoung.co.kr/store/main/getEventList.do?evtType=10" target="_blank" rel="noopener noreferrer">
       공식 이벤트 보기
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M8 5h11v11M19 5L5 19" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M8 5h11v11M19 5L5 19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-  </section>
-
-  <section class="card caution" aria-labelledby="caution-title">
-    <div class="card-head">
-      <h2 id="caution-title">⚠️ 올리브영 개인정보 유출 주의</h2>
+    <div class="caution">
+      <span aria-hidden="true">⚠️</span>
+      <span>11/26 개인정보 유출 공지 · <b>사칭 문자·전화</b> 주의</span>
     </div>
-    <p>11/26 공지 · <span class="warn-mark">사칭 문자·전화</span> 주의</p>
-  </section>
+  </article>
 
-  <section class="card memo" aria-labelledby="memo-title">
-    <div class="card-head">
-      <h2 id="memo-title">📌 열려 있는 메모</h2>
-    </div>
-    <ul>
-      <li><span class="bullet" aria-hidden="true"></span><span>아기향·생장미 바디로션 찾기</span></li>
-      <li><span class="bullet" aria-hidden="true"></span><span>빅사이즈 브라 <span class="sub">컴포트랩·에메필 등</span></span></li>
-      <li><span class="bullet" aria-hidden="true"></span><span>라떼 <span class="sub">10살 푸들</span></span></li>
+  <article class="sum">
+    <button class="sum-head" type="button" data-part="memo" aria-haspopup="dialog">
+      <span class="sum-ico" aria-hidden="true">🐶</span>
+      <span class="sum-tit">라떼 &amp; 메모<em>3개</em></span>
+      <span class="sum-go" aria-hidden="true">›</span>
+    </button>
+    <ul class="memo-sm">
+      <li><span class="b" aria-hidden="true"></span><span>아기향·생장미 바디로션 찾기</span></li>
+      <li><span class="b" aria-hidden="true"></span><span>빅사이즈 브라<em>컴포트랩·에메필 등</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>라떼<em>10살 푸들</em></span></li>
     </ul>
-  </section>
+  </article>
 
   <footer>
-    <span>Made by 재이 (ㅈ) · 매일 아침 07:13 업데이트</span>
+    <span>Made by 재이 (ㅈ)</span>
     <span class="heart" aria-hidden="true">♥</span>
+    <span>12.01 09:43 스냅샷</span>
   </footer>
 
 </main>
 
+<!-- bottom sheet -->
+<div class="layer" id="layer" data-open="false" aria-hidden="true">
+  <div class="scrim" data-close></div>
+
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="t-weather">
+    <div class="sheet-top">
+      <span class="grip" data-close aria-hidden="true"></span>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-scroll">
+
+      <!-- 날씨 -->
+      <div class="panel" data-part="weather">
+        <div class="p-head">
+          <span class="p-ico" aria-hidden="true">🌤️</span>
+          <div>
+            <h2 id="t-weather">오늘 날씨</h2>
+            <p class="p-meta">잠실동 · 12.01 09:43 기준</p>
+          </div>
+        </div>
+
+        <div class="w-hero">
+          <div>
+            <div class="w-big">7<span>°</span><em>맑음</em></div>
+            <p class="w-feel">체감 6°C</p>
+          </div>
+          <span class="tag ok">강수 0%</span>
+        </div>
+
+        <div class="metric">
+          <div><span>최저</span><b>3°</b></div>
+          <div><span>최고</span><b>12°</b></div>
+          <div><span>강수확률</span><b>0%</b></div>
+        </div>
+
+        <div class="block">
+          <p class="block-tit">미세먼지 <span class="tag warn">아침 나쁨</span></p>
+          <div class="bar-row">
+            <span class="bar-lab">PM10</span>
+            <span class="bar"><i style="width:59%"></i></span>
+            <b>89</b>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lab">PM2.5</span>
+            <span class="bar"><i style="width:63%"></i></span>
+            <b>47</b>
+          </div>
+          <p class="block-note">😷 마스크 챙기기</p>
+        </div>
+
+        <p class="src">&#xF8FF; Weather · AirKorea</p>
+      </div>
+
+      <!-- 부산 -->
+      <div class="panel" data-part="trip" hidden>
+        <div class="p-head">
+          <span class="p-ico" aria-hidden="true">🎣</span>
+          <div>
+            <h2 id="t-trip">부산 배낚시</h2>
+            <p class="p-meta">12/4(금) ~ 12/6(일) · 송정 배낚시 · 서면 모임</p>
+          </div>
+        </div>
+
+        <div class="day next">
+          <span class="day-d" data-dday="2026-12-04">D-3</span>
+          <div class="day-body">
+            <p class="day-date">12/04 <span>금</span></p>
+            <p class="day-title">송정 배낚시</p>
+            <div class="tags">
+              <span class="tag">11~15°C</span>
+              <span class="tag ok">비 0%</span>
+            </div>
+            <p class="day-note">새벽 쌀쌀함 주의</p>
+          </div>
+        </div>
+
+        <div class="day">
+          <span class="day-d" data-dday="2026-12-05">D-4</span>
+          <div class="day-body">
+            <p class="day-date">12/05 <span>토</span></p>
+            <p class="day-title">서면 모임</p>
+            <div class="tags">
+              <span class="tag">11~19°C</span>
+              <span class="tag wet">비 77%</span>
+            </div>
+            <p class="day-note">저녁 강풍</p>
+          </div>
+        </div>
+
+        <div class="day">
+          <span class="day-d" data-dday="2026-12-06">D-5</span>
+          <div class="day-body">
+            <p class="day-date">12/06 <span>일</span></p>
+            <p class="day-title">귀경길</p>
+            <div class="tags">
+              <span class="tag wet">비 82~90%</span>
+            </div>
+            <p class="day-note">우산 필수</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 올영세일 -->
+      <div class="panel" data-part="olive" hidden>
+        <div class="p-head">
+          <span class="p-ico" aria-hidden="true">🛍️</span>
+          <div>
+            <h2 id="t-olive">올리브영 세일</h2>
+            <p class="p-meta">올해 마지막 · 3일째</p>
+          </div>
+        </div>
+
+        <div class="block" style="margin-top:0;background:linear-gradient(155deg,#FFF6FA,#FFF);">
+          <p class="oy-row"><span class="oy-period">11/29(토) ~ 12/5(토)</span></p>
+          <p class="oy-big">최대 <b>70%</b></p>
+          <a class="btn" href="https://www.oliveyoung.co.kr/store/main/getEventList.do?evtType=10" target="_blank" rel="noopener noreferrer">
+            공식 이벤트 보기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 5h11v11M19 5L5 19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="caution">
+          <span aria-hidden="true">⚠️</span>
+          <span>11/26 <b>개인정보 유출 공지</b> — 사칭 문자·전화 주의</span>
+        </div>
+      </div>
+
+      <!-- 메모 -->
+      <div class="panel" data-part="memo" hidden>
+        <div class="p-head">
+          <span class="p-ico" aria-hidden="true">🐶</span>
+          <div>
+            <h2 id="t-memo">라떼 &amp; 메모</h2>
+            <p class="p-meta">열려 있는 메모 3개</p>
+          </div>
+        </div>
+
+        <ul class="memo">
+          <li><span class="b" aria-hidden="true"></span><span>아기향·생장미 바디로션 찾기<em>지속력 좋은 쪽으로</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>빅사이즈 브라<em>컴포트랩·에메필 등</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>라떼<em>10살 푸들</em></span></li>
+        </ul>
+      </div>
+
+      <!-- 브리핑 -->
+      <div class="panel" data-part="brief" hidden>
+        <div class="p-head">
+          <span class="p-ico" aria-hidden="true">🖥️</span>
+          <div>
+            <h2 id="t-brief">재이 브리핑</h2>
+            <p class="p-meta">오늘 챙길 4개 파트</p>
+          </div>
+        </div>
+
+        <div class="brief-state">
+          <i aria-hidden="true"></i>
+          재이 가동 중
+          <small>12.01 09:43</small>
+        </div>
+
+        <ul class="digest">
+          <li>
+            <button type="button" data-part="weather">
+              <span class="di" aria-hidden="true">🌤️</span>
+              <span class="dt">날씨<em>7°C · 미세먼지 나쁨 · 마스크</em></span>
+              <span class="dg" aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-part="trip">
+              <span class="di" aria-hidden="true">🎣</span>
+              <span class="dt">부산 배낚시<em>12/4~6 · 6일 우산 필수</em></span>
+              <span class="dg" aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-part="olive">
+              <span class="di" aria-hidden="true">🛍️</span>
+              <span class="dt">올리브영 세일<em>~12/5 · 최대 70%</em></span>
+              <span class="dg" aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-part="memo">
+              <span class="di" aria-hidden="true">🐶</span>
+              <span class="dt">라떼 &amp; 메모<em>로션 · 브라 · 라떼</em></span>
+              <span class="dg" aria-hidden="true">›</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <script>
-  (function () {
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    var badges = document.querySelectorAll('.dday[data-date]');
-    var labels = [];
-    for (var i = 0; i < badges.length; i++) {
-      var parts = badges[i].getAttribute('data-date').split('-');
-      if (parts.length !== 3) continue;
-      var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      target.setHours(0, 0, 0, 0);
-      var diff = Math.round((target - today) / 86400000);
-      if (isNaN(diff)) continue;
-      var label = diff > 0 ? 'D-' + diff : (diff === 0 ? 'D-DAY' : '지남');
-      badges[i].textContent = label;
-      labels.push(label);
+(function () {
+  "use strict";
+
+  /* ---- D-day 계산 ---- */
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  function ddayOf(str) {
+    var p = String(str || "").split("-");
+    if (p.length !== 3) return null;
+    var t = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(t.getTime())) return null;
+    t.setHours(0, 0, 0, 0);
+    var diff = Math.round((t - today) / 86400000);
+    if (isNaN(diff)) return null;
+    return { label: diff > 0 ? "D-" + diff : (diff === 0 ? "D-DAY" : "지남"), past: diff < 0 };
+  }
+
+  var dEls = document.querySelectorAll("[data-dday]");
+  for (var i = 0; i < dEls.length; i++) {
+    var d = ddayOf(dEls[i].getAttribute("data-dday"));
+    if (!d) continue;
+    if (d.past) {
+      if (dEls[i].classList.contains("hide-past")) {
+        dEls[i].style.display = "none";
+      } else {
+        dEls[i].textContent = "종료";
+      }
+    } else {
+      dEls[i].textContent = d.label;
     }
-    var count = document.getElementById('trip-count');
-    if (count && labels.length === badges.length) count.textContent = labels.join(' · ');
-  })();
+  }
+
+  /* ---- 바텀시트 ---- */
+  var layer = document.getElementById("layer");
+  var sheet = layer.querySelector(".sheet");
+  var scroller = layer.querySelector(".sheet-scroll");
+  var panels = layer.querySelectorAll(".panel");
+  var closeBtn = layer.querySelector(".sheet-x");
+  var tabs = document.querySelectorAll(".tab");
+  var lastFocus = null;
+  var isOpen = false;
+
+  function setTab(part) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-part") === part;
+      tabs[i].classList.toggle("is-active", on);
+      if (on) {
+        tabs[i].setAttribute("aria-current", "true");
+      } else {
+        tabs[i].removeAttribute("aria-current");
+      }
+    }
+  }
+
+  function openPart(part) {
+    var panel = layer.querySelector('.panel[data-part="' + part + '"]');
+    if (!panel) return;
+
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].hidden = panels[i] !== panel;
+    }
+
+    var h = panel.querySelector("h2");
+    if (h) {
+      if (!h.id) h.id = "t-" + part;
+      sheet.setAttribute("aria-labelledby", h.id);
+    }
+
+    if (!isOpen) lastFocus = document.activeElement;
+
+    layer.setAttribute("data-open", "true");
+    layer.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("locked");
+    isOpen = true;
+    setTab(part);
+
+    if (scroller) scroller.scrollTop = 0;
+    sheet.style.transform = "";
+
+    window.setTimeout(function () {
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }, 80);
+  }
+
+  function closeSheet() {
+    if (!isOpen) return;
+    layer.setAttribute("data-open", "false");
+    layer.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("locked");
+    isOpen = false;
+    setTab("room");
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var closer = e.target.closest("[data-close]");
+    if (closer) {
+      closeSheet();
+      return;
+    }
+
+    var trigger = e.target.closest("[data-part]");
+    if (!trigger) return;
+
+    var part = trigger.getAttribute("data-part");
+    if (part === "room") {
+      e.preventDefault();
+      closeSheet();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    e.preventDefault();
+    openPart(part);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+
+    if (e.key === "Escape") {
+      closeSheet();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      var items = sheet.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ---- 손잡이를 아래로 끌어 닫기 ---- */
+  var top = layer.querySelector(".sheet-top");
+  var startY = 0;
+  var dy = 0;
+  var dragging = false;
+
+  if (top) {
+    top.addEventListener("touchstart", function (e) {
+      if (!isOpen || e.touches.length !== 1) return;
+      dragging = true;
+      startY = e.touches[0].clientY;
+      dy = 0;
+      sheet.style.transition = "none";
+    }, { passive: true });
+
+    top.addEventListener("touchmove", function (e) {
+      if (!dragging) return;
+      var y = e.touches[0].clientY;
+      dy = y - startY;
+      if (dy > 0) sheet.style.transform = "translateY(" + dy + "px)";
+    }, { passive: true });
+
+    top.addEventListener("touchend", function () {
+      if (!dragging) return;
+      dragging = false;
+      sheet.style.transition = "";
+      if (dy > 70) {
+        sheet.style.transform = "";
+        closeSheet();
+      } else {
+        sheet.style.transform = "";
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
