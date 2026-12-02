@@ -6,10 +6,10 @@
   유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
 
   매일 아침 브리핑 때 갱신할 곳 — 같은 값이 여러 자리에 있으니 전부 같이 고칠 것
-  · 스냅샷 날짜(12.02)
-      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.02 07:10 기준'
+  · 스냅샷 날짜(12.03)
+      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.03 07:10 기준'
   · 날씨(잠실동)
-      hero .st.w('잠실 3°C · 좋음') · pin[data-part=weather] 라벨('날씨 3°C')
+      hero .st.w('잠실 10°C · 먼지 보통') · pin[data-part=weather] 라벨('날씨 10°C')
       요약카드 .w-temp-sm / .w-meta / .tags  ·  패널 .w-big / .w-feel / .metric / .bar i / .bar-row b / .block-note
   · 부산 일정
       hero .st.t · 탭·핀의 [data-dday]  ·  요약카드 .mini 2개(.mini-date / .mini-title / .mini-w)
@@ -1248,13 +1248,13 @@
         <p>재이 가동 중 · <b>4개 파트 대기</b></p>
       </div>
     </div>
-    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.02</span>
+    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.03</span>
   </header>
 
   <nav class="tabs" aria-label="파트 바로가기">
     <button class="tab is-active" type="button" data-part="room">🏠 내 방</button>
     <button class="tab" type="button" data-part="weather">🌤️ 날씨</button>
-    <button class="tab" type="button" data-part="trip">🎣 부산 <span class="hide-past" data-dday="2026-12-04">D-2</span></button>
+    <button class="tab" type="button" data-part="trip">🎣 부산 <span class="hide-past" data-dday="2026-12-04">D-1</span></button>
     <button class="tab" type="button" data-part="olive">🛍️ 올영세일</button>
     <button class="tab" type="button" data-part="memo">📝 메모</button>
   </nav>
@@ -1264,8 +1264,8 @@
     <h2 id="hero-title">유진, 오늘 챙길 <span class="hl">4개 파트</span>가<br>준비돼 있어요</h2>
     <p class="sub">방 위 핀을 누르면 그 자리의 카드가 바로 열려요.</p>
     <div class="status">
-      <span class="st w"><i aria-hidden="true"></i>잠실 3°C · 좋음</span>
-      <span class="st t"><i aria-hidden="true"></i><span class="hide-past" data-dday="2026-12-04">D-2</span>&nbsp;부산 배낚시</span>
+      <span class="st w"><i aria-hidden="true"></i>잠실 10°C · 먼지 보통</span>
+      <span class="st t"><i aria-hidden="true"></i><span class="hide-past" data-dday="2026-12-04">D-1</span>&nbsp;부산 배낚시</span>
       <span class="st o"><i aria-hidden="true"></i>올영세일 ~12/5</span>
     </div>
   </section>
@@ -1282,7 +1282,7 @@
       </picture>
 
       <button class="pin" type="button" data-part="weather" style="top:19%;left:37%" aria-haspopup="dialog">
-        <span aria-hidden="true">🌤️</span> 날씨 3°C<i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🌤️</span> 날씨 10°C<i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="olive" style="top:46%;left:15%" aria-haspopup="dialog">
         <span aria-hidden="true">🛍️</span> 올영세일<i class="dot" aria-hidden="true"></i>
@@ -1291,7 +1291,7 @@
         <span aria-hidden="true">🖥️</span> 브리핑<i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="trip" style="top:34%;left:76%" aria-haspopup="dialog">
-        <span aria-hidden="true">🎣</span> 부산 <span class="hide-past" data-dday="2026-12-04">D-2</span><i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🎣</span> 부산 <span class="hide-past" data-dday="2026-12-04">D-1</span><i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="memo" style="top:83%;left:60%" aria-haspopup="dialog">
         <span aria-hidden="true">🐶</span> 라떼·메모<i class="dot" aria-hidden="true"></i>
@@ -1301,7 +1301,7 @@
 
   <div class="sec">
     <h2>이번 주 주요 일정</h2>
-    <span>12.02 기준</span>
+    <span>12.03 기준</span>
   </div>
 
   <article class="sum">
@@ -1311,12 +1311,12 @@
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <div class="w-row">
-      <span class="w-temp-sm">3°</span>
-      <span class="w-meta">흐림 · 체감 3°<br>최저 3° / 최고 14° · 강수 41%</span>
+      <span class="w-temp-sm">10°</span>
+      <span class="w-meta">이슬비 · 체감 11°<br>최저 4° / 최고 12° · 강수 93%</span>
     </div>
     <div class="tags">
-      <span class="tag ok">미세먼지 좋음</span>
-      <span class="tag">☂️ 밤엔 빗방울</span>
+      <span class="tag">미세먼지 보통</span>
+      <span class="tag wet">☂️ 출근길 이슬비</span>
     </div>
   </article>
 
@@ -1328,7 +1328,7 @@
     </button>
 
     <div class="mini next">
-      <span class="mini-d" data-dday="2026-12-04">D-2</span>
+      <span class="mini-d" data-dday="2026-12-04">D-1</span>
       <span class="mini-txt">
         <span class="mini-date">12/04 금</span>
         <span class="mini-title">송정 배낚시</span>
@@ -1337,12 +1337,12 @@
     </div>
 
     <div class="mini">
-      <span class="mini-d" data-dday="2026-12-05">D-3</span>
+      <span class="mini-d" data-dday="2026-12-05">D-2</span>
       <span class="mini-txt">
         <span class="mini-date">12/05 토</span>
         <span class="mini-title">서면 모임 · 밤 11시 차 귀경</span>
       </span>
-      <span class="mini-w"><b>10~19°</b>비 82%<br>우산 필수</span>
+      <span class="mini-w"><b>9~18°</b>비 87%<br>우산 필수</span>
     </div>
   </article>
 
@@ -1350,7 +1350,7 @@
     <button class="sum-head" type="button" data-part="olive" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🛍️</span>
       <span class="sum-tit">올리브영 세일<em>올해 마지막</em></span>
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">4일째</span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">5일째</span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <p class="oy-row"><span class="oy-period">11/29 ~ 12/5(토)</span></p>
@@ -1370,10 +1370,11 @@
   <article class="sum">
     <button class="sum-head" type="button" data-part="memo" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🐶</span>
-      <span class="sum-tit">라떼 &amp; 메모<em>3개</em></span>
+      <span class="sum-tit">라떼 &amp; 메모<em>4개</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <ul class="memo-sm">
+      <li><span class="b" aria-hidden="true"></span><span>미사역 데이트<em>12/6(일) 저녁 또는 12/7(월) 낮</em></span></li>
       <li><span class="b" aria-hidden="true"></span><span>아기향·생장미 바디로션 찾기</span></li>
       <li><span class="b" aria-hidden="true"></span><span>빅사이즈 브라<em>컴포트랩·에메필 등</em></span></li>
       <li><span class="b" aria-hidden="true"></span><span>라떼<em>10살 푸들</em></span></li>
@@ -1383,7 +1384,7 @@
   <footer>
     <span>Made by 재이 (ㅈ)</span>
     <span class="heart" aria-hidden="true">♥</span>
-    <span>12.02 07:13 스냅샷</span>
+    <span>12.03 07:13 스냅샷</span>
   </footer>
 
 </main>
@@ -1410,42 +1411,42 @@
           <span class="p-ico" aria-hidden="true">🌤️</span>
           <div>
             <h2 id="t-weather">오늘 날씨</h2>
-            <p class="p-meta">잠실동 · 12.02 07:10 기준</p>
+            <p class="p-meta">잠실동 · 12.03 07:10 기준</p>
           </div>
         </div>
 
         <div class="w-hero">
           <div>
-            <div class="w-big">3<span>°</span><em>흐림</em></div>
-            <p class="w-feel">체감 3°C · 낮엔 14°까지</p>
+            <div class="w-big">10<span>°</span><em>이슬비</em></div>
+            <p class="w-feel">체감 11°C · 오후엔 맑음, 밤 4°까지</p>
           </div>
-          <span class="tag wet">밤엔 비 78%</span>
+          <span class="tag wet">오전 이슬비 55%</span>
         </div>
 
         <div class="metric">
-          <div><span>최저</span><b>3°</b></div>
-          <div><span>최고</span><b>14°</b></div>
-          <div><span>강수확률</span><b>41%</b></div>
+          <div><span>최저</span><b>4°</b></div>
+          <div><span>최고</span><b>12°</b></div>
+          <div><span>강수확률</span><b>93%</b></div>
         </div>
 
         <div class="block">
-          <p class="block-tit">미세먼지 <span class="tag ok">좋음</span></p>
+          <p class="block-tit">미세먼지 <span class="tag">보통</span> <span class="tag ok">PM10 좋음</span></p>
           <div class="bar-row">
             <span class="bar-lab">PM10</span>
-            <span class="bar"><i style="width:15%"></i></span>
-            <b>22</b>
+            <span class="bar"><i style="width:20%"></i></span>
+            <b>30</b>
           </div>
           <div class="bar-row">
             <span class="bar-lab">PM2.5</span>
-            <span class="bar"><i style="width:16%"></i></span>
-            <b>12</b>
+            <span class="bar"><i style="width:27%"></i></span>
+            <b>20</b>
           </div>
-          <p class="block-note" style="background:var(--green-soft);color:var(--green);">😊 마스크 없이 나가도 좋은 날</p>
+          <p class="block-note" style="background:var(--green-soft);color:var(--green);">😊 마스크는 없어도 돼 · PM2.5는 보통</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">오늘 흐름</p>
-          <p class="day-note" style="margin:0;">07시 3° 흐림 · 12시 10° · 15시 14° · 18시 12° · 21시 10°(빗방울 16%) · 23시 10°(이슬비 29%)</p>
+          <p class="day-note" style="margin:0;">07시 10° 이슬비 55% · 11시 9°(32%) · 12시 10° 갬 · 15시 12° 맑음 · 18시 8° · 21시 6° · 23시 4°</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">AirKorea</a></p>
@@ -1457,37 +1458,38 @@
           <span class="p-ico" aria-hidden="true">🎣</span>
           <div>
             <h2 id="t-trip">부산 배낚시</h2>
-            <p class="p-meta">12/4(금) ~ 12/5(토) · 송정 배낚시 · 서면 모임 · 밤 11시 귀경</p>
+            <p class="p-meta">12/4(금) ~ 12/5(토) · 송정 배낚시 · 서면 1박 · 밤 11시 귀경 · 12/6 09시 출근</p>
           </div>
         </div>
 
         <div class="day next">
-          <span class="day-d" data-dday="2026-12-04">D-2</span>
+          <span class="day-d" data-dday="2026-12-04">D-1</span>
           <div class="day-body">
             <p class="day-date">12/04 <span>금</span></p>
             <p class="day-title">송정 배낚시</p>
             <div class="tags">
               <span class="tag">11~16°C</span>
               <span class="tag ok">비 0%</span>
+              <span class="tag ok">파고 0.5~1.5m</span>
             </div>
-            <p class="day-note">출조 새벽 0시 12°·바람 19km/h → 아침 7km/h · 파고 0.5~1.5m</p>
+            <p class="day-note">새벽 0시 12°·바람 19km/h → 아침 11°·바람 3km/h · 부산앞바다 풍속 4~9m/s, 풍랑특보 없음</p>
           </div>
         </div>
 
         <div class="day">
-          <span class="day-d" data-dday="2026-12-05">D-3</span>
+          <span class="day-d" data-dday="2026-12-05">D-2</span>
           <div class="day-body">
             <p class="day-date">12/05 <span>토</span></p>
             <p class="day-title">서면 모임 · 밤 11시 차 귀경</p>
             <div class="tags">
-              <span class="tag">10~19°C</span>
-              <span class="tag wet">비 82%</span>
+              <span class="tag">9~18°C</span>
+              <span class="tag wet">비 87%</span>
             </div>
-            <p class="day-note">낮부터 비 · 밤 11시 바람 29km/h, 우산 필수</p>
+            <p class="day-note">낮 12시부터 이슬비 → 오후엔 비 · 밤 11시 18°·바람 30km/h, 우산 필수</p>
           </div>
         </div>
 
-        <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=159" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">기상청 부산앞바다 파고</a></p>
+        <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.weather.go.kr/w/forecast/ocean/short-term.do" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">기상청 해상 단기예보(부산앞바다)</a></p>
       </div>
 
       <!-- 올영세일 -->
@@ -1496,13 +1498,14 @@
           <span class="p-ico" aria-hidden="true">🛍️</span>
           <div>
             <h2 id="t-olive">올리브영 세일</h2>
-            <p class="p-meta">올해 마지막 · 4일째 · 12/5까지</p>
+            <p class="p-meta">올해 마지막 · 5일째 · 12/5까지</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:0;background:linear-gradient(155deg,#FFF6FA,#FFF);">
           <p class="oy-row"><span class="oy-period">11/29(토) ~ 12/5(토)</span></p>
           <p class="oy-big">최대 <b>70%</b></p>
+          <p class="day-note" style="margin:-6px 0 11px;">현대카드 Plus 최대 13.6만원 상당 · 결제 혜택 총정리도 12/5까지</p>
           <a class="btn" href="https://www.oliveyoung.co.kr/store/main/getEventList.do?evtType=10" target="_blank" rel="noopener noreferrer">
             공식 이벤트 보기
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1523,11 +1526,12 @@
           <span class="p-ico" aria-hidden="true">🐶</span>
           <div>
             <h2 id="t-memo">라떼 &amp; 메모</h2>
-            <p class="p-meta">열려 있는 메모 3개</p>
+            <p class="p-meta">열려 있는 메모 4개</p>
           </div>
         </div>
 
         <ul class="memo">
+          <li><span class="b" aria-hidden="true"></span><span>미사역 데이트<em>12/6(일) 저녁 또는 12/7(월) 낮 · 보노·갓잇·리파인·삼청동샤브 중에서</em></span></li>
           <li><span class="b" aria-hidden="true"></span><span>아기향·생장미 바디로션 찾기<em>지속력 좋은 쪽으로</em></span></li>
           <li><span class="b" aria-hidden="true"></span><span>빅사이즈 브라<em>컴포트랩·에메필 등</em></span></li>
           <li><span class="b" aria-hidden="true"></span><span>라떼<em>10살 푸들</em></span></li>
@@ -1547,35 +1551,35 @@
         <div class="brief-state">
           <i aria-hidden="true"></i>
           재이 가동 중
-          <small>12.02 07:13</small>
+          <small>12.03 07:13</small>
         </div>
 
         <ul class="digest">
           <li>
             <button type="button" data-part="weather">
               <span class="di" aria-hidden="true">🌤️</span>
-              <span class="dt">날씨<em>3°C 흐림 · 미세먼지 좋음 · 밤엔 빗방울</em></span>
+              <span class="dt">날씨<em>10°C 이슬비 · 미세먼지 보통 · 오후 맑음</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="trip">
               <span class="di" aria-hidden="true">🎣</span>
-              <span class="dt">부산 배낚시<em>D-2 · 4일 새벽 출조 · 5일 밤 11시 귀경 · 우산</em></span>
+              <span class="dt">부산 배낚시<em>D-1 · 4일 새벽 출조 · 5일 밤 11시 귀경 · 5일 비</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="olive">
               <span class="di" aria-hidden="true">🛍️</span>
-              <span class="dt">올리브영 세일<em>~12/5 · 4일째 · 최대 70%</em></span>
+              <span class="dt">올리브영 세일<em>~12/5 · 5일째 · 최대 70%</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="memo">
               <span class="di" aria-hidden="true">🐶</span>
-              <span class="dt">라떼 &amp; 메모<em>로션 · 브라 · 라떼</em></span>
+              <span class="dt">라떼 &amp; 메모<em>미사역 데이트 · 로션 · 브라 · 라떼</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
