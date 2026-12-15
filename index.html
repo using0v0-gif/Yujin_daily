@@ -6,10 +6,10 @@
   유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
 
   매일 아침 브리핑 때 갱신할 곳 — 같은 값이 여러 자리에 있으니 전부 같이 고칠 것
-  · 스냅샷 날짜(12.15)
-      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.15 07:13 기준'
+  · 스냅샷 날짜(12.16)
+      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.16 07:13 기준'
   · 날씨(잠실동)
-      hero .st.w('잠실 3°C · 흐림') · pin[data-part=weather] 라벨('날씨 3°C')
+      hero .st.w('잠실 4°C · 흐림') · pin[data-part=weather] 라벨('날씨 4°C')
       요약카드 .w-temp-sm / .w-meta / .tags  ·  패널 .w-big / .w-feel / .metric / .bar i / .bar-row b / .block-note
   · 이번 주 날씨 (수~화 요일별)
       hero .st.t  ·  요약카드 .mini 3개(.mini-d 요일 / .mini-date / .mini-title / .mini-w)
@@ -19,7 +19,7 @@
       패널 .oy-period / .oy-big / .caution
       [data-dday] 에 실제 날짜(YYYY-MM-DD)를 넣으면 D- 숫자는 스크립트가 계산한다.
   · 체크·메모
-      요약카드 .memo-sm li 3개  ·  패널 .memo li 5개  ·  .p-meta '메모 5개'
+      요약카드 .memo-sm li 4개  ·  패널 .memo li 4개  ·  .p-meta '메모 4개'
   · 브리핑 패널 .digest 의 각 줄 요약 문구와 .brief-state 의 시각
 
   디자인: 크림(#F7F3EC) 바탕 + 화이트 카드(radius 22~24px) · 핑크(#E86A9A) 포인트 · 다크 칩(#1E1E1E)
@@ -1249,25 +1249,25 @@
         <p>재이 가동 중 · <b>4개 파트 대기</b></p>
       </div>
     </div>
-    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.15</span>
+    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.16</span>
   </header>
 
   <nav class="tabs" aria-label="파트 바로가기">
     <button class="tab is-active" type="button" data-part="room">🏠 내 방</button>
     <button class="tab" type="button" data-part="weather">🌤️ 날씨</button>
     <button class="tab" type="button" data-part="trip">🌧️ 이번 주</button>
-    <button class="tab" type="button" data-part="olive">🎂 생일 <span data-dday="2026-12-24">D-9</span></button>
+    <button class="tab" type="button" data-part="olive">🎂 생일 <span data-dday="2026-12-24">D-8</span></button>
     <button class="tab" type="button" data-part="memo">📝 메모</button>
   </nav>
 
   <section class="hero" aria-labelledby="hero-title">
     <span class="eyebrow">WORKSPACE</span>
-    <h2 id="hero-title">유진, 오늘은 <span class="hl">흐린 화요일</span><br>아침 3°, 비 없이 낮 8°까지</h2>
+    <h2 id="hero-title">유진, 오늘은 <span class="hl">비 내리는 수요일</span><br>아침 4°, 우산 챙기고 낮 6°까지</h2>
     <p class="sub">방 위 핀을 누르면 그 자리의 카드가 바로 열려요.</p>
     <div class="status">
-      <span class="st w"><i aria-hidden="true"></i>잠실 3°C · 흐림</span>
-      <span class="st t"><i aria-hidden="true"></i>낮 8° · 비 0% · 미세먼지 좋음</span>
-      <span class="st o"><i aria-hidden="true"></i>생일 D-9 · 연말여행 D-8</span>
+      <span class="st w"><i aria-hidden="true"></i>잠실 4°C · 흐림</span>
+      <span class="st t"><i aria-hidden="true"></i>낮 6° · 비 99% · 미세먼지 좋음</span>
+      <span class="st o"><i aria-hidden="true"></i>생일 D-8 · 연말여행 D-7</span>
     </div>
   </section>
 
@@ -1283,10 +1283,10 @@
       </picture>
 
       <button class="pin" type="button" data-part="weather" style="top:19%;left:37%" aria-haspopup="dialog">
-        <span aria-hidden="true">🌤️</span> 날씨 3°C<i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🌤️</span> 날씨 4°C<i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="olive" style="top:46%;left:15%" aria-haspopup="dialog">
-        <span aria-hidden="true">🎂</span> 생일 <span data-dday="2026-12-24">D-9</span><i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🎂</span> 생일 <span data-dday="2026-12-24">D-8</span><i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="brief" style="top:57%;left:42%" aria-haspopup="dialog">
         <span aria-hidden="true">🖥️</span> 브리핑<i class="dot" aria-hidden="true"></i>
@@ -1302,7 +1302,7 @@
 
   <div class="sec">
     <h2>오늘의 일정</h2>
-    <span>12.15 기준</span>
+    <span>12.16 기준</span>
   </div>
 
   <article class="sum">
@@ -1312,48 +1312,48 @@
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <div class="w-row">
-      <span class="w-temp-sm">3°</span>
-      <span class="w-meta">흐림 · 체감 1°<br>최저 3° / 최고 8° · 시간별 비 0~4%</span>
+      <span class="w-temp-sm">4°</span>
+      <span class="w-meta">흐림 · 체감 4°<br>최저 4° / 최고 6° · 오전 9시부터 비</span>
     </div>
     <div class="tags">
-      <span class="tag ok">PM10 5 좋음</span>
-      <span class="tag ok">☁️ 비 0~4%</span>
-      <span class="tag wet">수·목 비</span>
+      <span class="tag ok">PM10 10 좋음</span>
+      <span class="tag wet">☔ 하루 99% · 밤 80%</span>
+      <span class="tag wet">내일 오전까지 비</span>
     </div>
   </article>
 
   <article class="sum">
     <button class="sum-head" type="button" data-part="trip" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🌧️</span>
-      <span class="sum-tit">이번 주 날씨<em>화 흐림 · 수·목 비 · 금~월 맑고 영하</em></span>
+      <span class="sum-tit">이번 주 날씨<em>수 비 · 목 오전 비→갬 · 금~토 맑고 영하 · 일~월 눈</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
 
     <div class="mini next">
       <span class="mini-d">오늘</span>
       <span class="mini-txt">
-        <span class="mini-date">12/15 화</span>
-        <span class="mini-title">흐림 · 3~8°, 시간별 비 0~4%</span>
+        <span class="mini-date">12/16 수</span>
+        <span class="mini-title">비 · 4~6°, 오전 9시부터</span>
       </span>
-      <span class="mini-w"><b>4%</b>최대 강수</span>
+      <span class="mini-w"><b>99%</b>우산 필수</span>
     </div>
 
     <div class="mini">
       <span class="mini-d">내일</span>
       <span class="mini-txt">
-        <span class="mini-date">12/16 수</span>
-        <span class="mini-title">비 · 4~6°, 오후부터</span>
+        <span class="mini-date">12/17 목</span>
+        <span class="mini-title">새벽 비 → 10시 갬, 2~6°</span>
       </span>
-      <span class="mini-w"><b>88%</b>우산 필수</span>
+      <span class="mini-w"><b>10시</b>이후 비 0%</span>
     </div>
 
     <div class="mini">
       <span class="mini-d">모레</span>
       <span class="mini-txt">
-        <span class="mini-date">12/17 목</span>
-        <span class="mini-title">새벽 비 → 낮 갬, 2~6°</span>
+        <span class="mini-date">12/18 금</span>
+        <span class="mini-title">대체로 흐림 · -2~3°, 아침 영하</span>
       </span>
-      <span class="mini-w"><b>12시</b>이후 비 0%</span>
+      <span class="mini-w"><b>00시</b>은파 무료취소</span>
     </div>
   </article>
 
@@ -1361,15 +1361,15 @@
     <button class="sum-head" type="button" data-part="olive" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🎂</span>
       <span class="sum-tit">유진 생일<em>12/24 목 · 크리스마스 이브</em></span>
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2026-12-24">D-9</span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2026-12-24">D-8</span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <p class="oy-row"><span class="oy-period">12월 24일 목요일 · 크리스마스 이브</span></p>
     <p class="oy-big">12.24 <b>목</b></p>
     <div class="tags" style="margin-top:2px;">
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">크리스마스 <span data-dday="2026-12-25">D-10</span></span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">크리스마스 <span data-dday="2026-12-25">D-9</span></span>
       <span class="tag">연휴 12/24~25</span>
-      <span class="tag">연말여행 <span data-dday="2026-12-23">D-8</span></span>
+      <span class="tag">연말여행 <span data-dday="2026-12-23">D-7</span></span>
     </div>
     <div class="caution">
       <span aria-hidden="true">🎁</span>
@@ -1380,20 +1380,21 @@
   <article class="sum">
     <button class="sum-head" type="button" data-part="memo" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🐶</span>
-      <span class="sum-tit">체크 &amp; 메모<em>5개</em></span>
+      <span class="sum-tit">체크 &amp; 메모<em>4개</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <ul class="memo-sm">
-      <li><span class="b" aria-hidden="true"></span><span>은파 무료취소 12/18 00시<em>숙소 예약 확정 — 18시 이후 체크인은 사전 연락 필수, 취소 기한 사흘 남음</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>12/17(목) 낮 데이트 코스 고르기<em>북촌·광화문 / 여의도 더현대 / 성수·잠실 3선 — 오전 비, 12시 이후 비 0%</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>압구정 이고의원 필러 상담<em>상담실장 없이 김한국 원장 1:1 · 3D 분석 — 날짜만 정하면 예약</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>12/17(목) 대실 숙소 고르기<em>잠실 라운지 · 잠실 어반(스파) · 라마다 동대문 / 2PC는 길동 오라 · 천호 이너스 · 건대 쁠랑 — 내일이야</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>은파 무료취소 12/18 00시<em>내일 밤 마감(D-2) — 출발 시간(반차 15시 / 19시 퇴근) 정하고 18시 이후 체크인 사전 연락</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>압구정 이고의원 필러 상담<em>김한국 원장 1:1 · 3D 분석 — 날짜만 정하면 예약</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 설정에서 끄면 폰에서 바로 열려</em></span></li>
     </ul>
   </article>
 
   <footer>
     <span>Made by 재이 (ㅈ)</span>
     <span class="heart" aria-hidden="true">♥</span>
-    <span>12.15 07:13 스냅샷</span>
+    <span>12.16 07:13 스냅샷</span>
   </footer>
 
 </main>
@@ -1420,62 +1421,62 @@
           <span class="p-ico" aria-hidden="true">🌤️</span>
           <div>
             <h2 id="t-weather">오늘 날씨</h2>
-            <p class="p-meta">잠실동 · 12.15 07:13 기준</p>
+            <p class="p-meta">잠실동 · 12.16 07:13 기준</p>
           </div>
         </div>
 
         <div class="w-hero">
           <div>
-            <div class="w-big">3<span>°</span><em>흐림</em></div>
-            <p class="w-feel">체감 1°C · 낮 8°까지 · 시간별 강수 최대 4%</p>
+            <div class="w-big">4<span>°</span><em>흐림</em></div>
+            <p class="w-feel">체감 4°C · 낮 6°까지 · 오전 9시부터 비, 밤 80%</p>
           </div>
-          <span class="tag ok">비 0~4%</span>
+          <span class="tag wet">하루 99%</span>
         </div>
 
         <div class="metric">
-          <div><span>최저</span><b>3°</b></div>
-          <div><span>최고</span><b>8°</b></div>
-          <div><span>습도</span><b>75%</b></div>
+          <div><span>최저</span><b>4°</b></div>
+          <div><span>최고</span><b>6°</b></div>
+          <div><span>습도</span><b>78%</b></div>
         </div>
 
         <div class="block">
           <p class="block-tit">미세먼지 <span class="tag ok">좋음</span> <span class="tag ok">PM2.5 좋음</span></p>
           <div class="bar-row">
             <span class="bar-lab">PM10</span>
-            <span class="bar"><i style="width:8%"></i></span>
-            <b>5</b>
+            <span class="bar"><i style="width:15%"></i></span>
+            <b>10</b>
           </div>
           <div class="bar-row">
             <span class="bar-lab">PM2.5</span>
-            <span class="bar"><i style="width:4%"></i></span>
+            <span class="bar"><i style="width:5%"></i></span>
             <b>3</b>
           </div>
-          <p class="block-note" style="background:var(--green-soft);color:var(--green);">🙂 PM10 5 · PM2.5 3, 둘 다 좋음 (24시간 예측도 좋음) · 어제(5·1)처럼 아주 깨끗해, 환기하기 좋은 날</p>
+          <p class="block-note" style="background:var(--green-soft);color:var(--green);">🙂 PM10 10 · PM2.5 3, 둘 다 좋음 (24시간 예측도 좋음) · 송파구(삼전동 주민센터) 07:00 관측 — 내일(목) 서울 예보는 PM10·PM2.5 모두 보통</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">오늘 흐름</p>
-          <p class="day-note" style="margin:0;">오전 3° 0% · 12시 6° 0% · 15시 8° 0% · 16시 8° 4% · 19시 6° 0% · 23시 5° 0% — 시간별 최대 4%, 하루 종일 구름. 하루 요약에만 이슬비 40%</p>
+          <p class="day-note" style="margin:0;">07시 4° 17% · 09시 4° 이슬비 43% · 10시 59% · 12시 5° 65% · 14시 6° 75% · 16~18시 비 79~80% · 21시 5° 81% · 23시 5° 76% — 하루 99%, 오전 9시부터 시작해 밤에 제일 많이 와. 우산 챙겨</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">아침 · 저녁</p>
-          <p class="day-note" style="margin:0;">오전 3° 흐림 0% · 19시 6° 구름 0% — 어제 아침(5°)보다 2° 내려가 쌀쌀하고, 해는 17:14에 져</p>
+          <p class="day-note" style="margin:0;">오전 4° 흐림 · 18시 5° 비 80% · 21시 5° 81% — 아침은 아직 비 안 오고, 어제 아침(3°)보다 1° 높아도 비 맞으면 더 춥게 느껴져. 해는 17:14에 져</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">내일(수) 잠실</p>
-          <p class="day-note" style="margin:0;">최저 4° / 최고 6° · 하루 88%, 낮 78% · 밤 91% — 오후부터 비, 밤에 제일 많이 와. 우산 챙겨</p>
+          <p class="block-tit">내일(목) 잠실</p>
+          <p class="day-note" style="margin:0;">최저 2° / 최고 6° · 하루 94%, 낮 66% · 00시 75% → 07시 49% → 09시 23% → 10시 0% — 오전 9~10시에 그치고 오후는 구름 조금. 오후 바람 15~20km/h</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">모레 12/17(목) 낮 데이트 <span class="tag">D-2</span></p>
-          <p class="day-note" style="margin:0;">새벽 74% → 06시 58% → 09시 29% → 12시 0% · 하루 91%지만 오후는 구름 조금 — 낮 데이트는 12시 넘겨서 잡으면 비 안 맞아. 바람 18~20km/h로 부니 따뜻하게</p>
+          <p class="block-tit">내일 12/17(목) 낮 데이트 <span class="tag">D-1</span></p>
+          <p class="day-note" style="margin:0;">10시 이후 비 0%, 낮 내내 0% — 데이트는 10시 넘겨서 잡으면 비 안 맞아. 낮 5~6°에 바람 18~20km/h라 따뜻하게 입고 나가</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">여행 출발일 12/23(수) <span class="tag">D-8</span></p>
-          <p class="day-note" style="margin:0;">강릉 12/23 맑은 구름 -6° / 6° · 비 0%(밤 10%) · 12/24(목) 이슬비 36%(낮 구름 29%) -4° / 6° — 도착하는 밤 비 걱정 없어. 8일 남은 예보라 참고만</p>
+          <p class="block-tit">여행 출발일 12/23(수) <span class="tag">D-7</span></p>
+          <p class="day-note" style="margin:0;">강릉 12/23 맑은 구름 -3° / 7° · 비 0%(00~03시 6%) · 12/24(목) 흐림 -2° / 8° · 낮 비 0%(밤 23%) — 출발하는 밤도 생일 아침도 비 걱정 없어. 7일 남은 예보라 참고만</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">AirKorea</a></p>
@@ -1487,32 +1488,19 @@
           <span class="p-ico" aria-hidden="true">🌧️</span>
           <div>
             <h2 id="t-trip">이번 주 날씨</h2>
-            <p class="p-meta">잠실동 · 12.15(화)~12.21(월) · 화 흐림, 수·목 비, 금~월 맑고 영하</p>
+            <p class="p-meta">잠실동 · 12.16(수)~12.22(화) · 수 비, 목 오전까지 비, 금~토 영하 맑음, 일~월 눈</p>
           </div>
         </div>
 
         <div class="day next">
-          <span class="day-d">화</span>
-          <div class="day-body">
-            <p class="day-date">12/15 <span>오늘</span></p>
-            <p class="day-title">3° / 8° · 흐림, 시간별 비 0~4%</p>
-            <div class="tags">
-              <span class="tag ok">시간별 최대 4%</span>
-              <span class="tag wet">요약에만 이슬비 40%</span>
-            </div>
-            <p class="day-note">오전 3° → 15시 8° → 밤 5° · 시간별로는 비가 거의 없어(최대 4%) — 우산 없이 다녀도 돼. 하루 요약에만 이슬비 40%가 잡혀 있어</p>
-          </div>
-        </div>
-
-        <div class="day">
           <span class="day-d">수</span>
           <div class="day-body">
-            <p class="day-date">12/16</p>
-            <p class="day-title">4° / 6° · 낮 이슬비, 밤 비</p>
+            <p class="day-date">12/16 <span>오늘</span></p>
+            <p class="day-title">4° / 6° · 오전 9시부터 비</p>
             <div class="tags">
-              <span class="tag wet">밤 비 91%</span>
+              <span class="tag wet">하루 99% · 밤 81%</span>
             </div>
-            <p class="day-note">낮 12시 37% → 18시 67% → 밤 72~91% · 하루 88% — 오후부터 오고 밤에 제일 많이 와, 우산 필수</p>
+            <p class="day-note">07시 17% → 09시 이슬비 43% → 15시 77% → 18시 비 80% → 21시 81% · 하루 99% — 우산 필수, 아침보단 밤에 많이 와</p>
           </div>
         </div>
 
@@ -1520,11 +1508,11 @@
           <span class="day-d">목</span>
           <div class="day-body">
             <p class="day-date">12/17</p>
-            <p class="day-title">2° / 6° · 새벽 비 → 낮에 갬</p>
+            <p class="day-title">2° / 6° · 새벽 비 → 오전 10시 갬</p>
             <div class="tags">
-              <span class="tag ok">12시 이후 0%</span>
+              <span class="tag ok">10시 이후 0%</span>
             </div>
-            <p class="day-note">00시 74% → 09시 29% → 12시 0% · 하루 91%지만 오후는 구름 조금 — 낮 데이트는 12시 넘겨서 잡으면 비 안 맞아. 바람 18~20km/h</p>
+            <p class="day-note">00시 75% → 07시 49% → 09시 23% → 10시 0% · 오후는 구름 조금 — 17일 낮 데이트는 10시 이후면 비 안 맞아. 오후 바람 15~20km/h</p>
           </div>
         </div>
 
@@ -1532,11 +1520,11 @@
           <span class="day-d">금</span>
           <div class="day-body">
             <p class="day-date">12/18</p>
-            <p class="day-title">-3° / 2° · 대체로 흐림</p>
+            <p class="day-title">-2° / 3° · 대체로 흐림</p>
             <div class="tags">
               <span class="tag ok">비 0%</span>
             </div>
-            <p class="day-note">비 0% · 아침 -3° — 영하로 뚝 떨어져. 이날 00시가 숙소 무료취소 기한이야</p>
+            <p class="day-note">비 0% · 아침 -2° — 영하로 뚝 떨어져. 이날 00시가 은파 무료취소 기한이야</p>
           </div>
         </div>
 
@@ -1556,11 +1544,11 @@
           <span class="day-d">일</span>
           <div class="day-body">
             <p class="day-date">12/20</p>
-            <p class="day-title">-4° / 6° · 구름 조금</p>
+            <p class="day-title">-3° / 4° · 진눈깨비</p>
             <div class="tags">
-              <span class="tag ok">비 0%</span>
+              <span class="tag warn">비·눈 62%</span>
             </div>
-            <p class="day-note">비 0% · 낮 6°까지 — 여행 사흘 전 주말은 맑아, 지난 예보의 이슬비는 빠졌어</p>
+            <p class="day-note">낮 진눈깨비 54% → 밤 눈 66% — 어제 예보엔 없던 눈이 새로 잡혔어. 여행 사흘 전 주말은 실내가 나아</p>
           </div>
         </div>
 
@@ -1568,17 +1556,29 @@
           <span class="day-d">월</span>
           <div class="day-body">
             <p class="day-date">12/21</p>
-            <p class="day-title">-3° / 4° · 맑음</p>
+            <p class="day-title">-3° / 4° · 눈</p>
+            <div class="tags">
+              <span class="tag warn">눈 68%</span>
+            </div>
+            <p class="day-note">낮 눈 36% → 밤 맑음 0% — 아침 출근길에 눈이 쌓일 수 있어. 미리 나가</p>
+          </div>
+        </div>
+
+        <div class="day">
+          <span class="day-d">화</span>
+          <div class="day-body">
+            <p class="day-date">12/22</p>
+            <p class="day-title">-4° / 5° · 맑음</p>
             <div class="tags">
               <span class="tag ok">비 0%</span>
             </div>
-            <p class="day-note">비 0% · 여행 이틀 전 — 다음 주도 맑고 영하, 짐 싸기 좋은 날씨</p>
+            <p class="day-note">비 0% · 여행 하루 전 — 맑고 영하, 짐 싸기 좋은 날씨</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:12px;">
           <p class="block-tit">여행 기간 12/23~24</p>
-          <p class="day-note" style="margin:0;">12/23(수) 잠실 -1° / 5° 비 0% · 강릉 -6° / 6° 맑은 구름 0% / 12/24(목) 잠실 -4° / 5° 이슬비 30% · 강릉 -4° / 6° 이슬비 36%(낮 구름 29%) — 출발일은 비 없고, 생일 아침도 구름 조금</p>
+          <p class="day-note" style="margin:0;">12/23(수) 잠실 -3° / 5° 구름 조금 0% · 강릉 -3° / 7° 맑은 구름 0% / 12/24(목) 잠실 0° / 5° 흐림 28%(낮 0%) · 강릉 -2° / 8° 흐림 0%(밤 23%) — 출발일도 생일 아침도 비 없어</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a></p>
@@ -1590,27 +1590,27 @@
           <span class="p-ico" aria-hidden="true">🎂</span>
           <div>
             <h2 id="t-olive">생일·연말 여행</h2>
-            <p class="p-meta">12/24(목) · 크리스마스 이브 · 오늘부터 9일 남았어요</p>
+            <p class="p-meta">12/24(목) · 크리스마스 이브 · 오늘부터 8일 남았어요</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:0;background:linear-gradient(155deg,#FFF6FA,#FFF);">
           <p class="oy-row"><span class="oy-period">2026.12.24 목</span></p>
-          <p class="oy-big">D-<b>9</b></p>
-          <p class="day-note" style="margin:-6px 0 11px;">12/15 기준 · 9일 남았어</p>
+          <p class="oy-big">D-<b>8</b></p>
+          <p class="day-note" style="margin:-6px 0 11px;">12/16 기준 · 8일 남았어</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">크리스마스 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2026-12-25">D-10</span></span></p>
+          <p class="block-tit">크리스마스 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2026-12-25">D-9</span></span></p>
           <p class="day-note" style="margin:0;">12/25 금 · 생일 바로 다음 날 — 연휴 12/24~25</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">연말 여행 <span class="tag">12/23~25 · <span data-dday="2026-12-23">D-8</span></span></p>
+          <p class="block-tit">연말 여행 <span class="tag">12/23~25 · <span data-dday="2026-12-23">D-7</span></span></p>
           <p class="day-note" style="margin:0;">23일 반차 쓰면 15시·못 쓰면 19시 퇴근 후 강릉으로 · 24일 생일 아침 바다 — 숙소는 예약 끝, 출발 시간만 정하면 돼</p>
-          <p class="day-note" style="margin:6px 0 0;">숙소 — 더스테이 은파(강문해변 바로 앞, 평점 4.9, 무료 주차) 예약 완료 · 18시 이후 체크인은 숙소에 미리 연락 필수 · 무료취소는 12/18 00시까지(사흘 남음)</p>
+          <p class="day-note" style="margin:6px 0 0;">숙소 — 더스테이 은파(강문해변 바로 앞, 평점 4.9, 무료 주차) 예약 완료 · 18시 이후 체크인은 숙소에 미리 연락 필수 · 무료취소는 12/18 00시까지(내일 밤 마감)</p>
           <p class="day-note" style="margin:6px 0 0;">코스(완성) — 23일 밤 중앙시장 간식·어장·계꼬닭 / 24일 강문옛태광식당·최일순손두부 → 엔드 투 앤드·카페 NOOK → 중앙시장 먹거리 투어(만동제과·모찌떡방·길감자·사임당오징어순대·부산어묵) · 수 휴무 형제수산, 목 휴무 육영·사계절탕수육은 빼놨어</p>
-          <p class="day-note" style="margin:6px 0 0;">날씨 — 12/23(수) 강릉 맑은 구름 -6° / 6° 비 0%, 12/24(목) 이슬비 36%(낮 구름 29%) -4° / 6° · 출발일 밤은 비 걱정 없어</p>
+          <p class="day-note" style="margin:6px 0 0;">날씨 — 12/23(수) 강릉 맑은 구름 -3° / 7° 낮 비 0%(00~03시 6%), 12/24(목) 흐림 -2° / 8° 낮 비 0%(밤 23%) · 출발일 밤도 생일 아침도 비 걱정 없어</p>
         </div>
 
         <div class="caution" style="background:var(--pink-soft);border-color:#F7D3E2;color:#A24C72;">
@@ -1625,16 +1625,15 @@
           <span class="p-ico" aria-hidden="true">🐶</span>
           <div>
             <h2 id="t-memo">체크 &amp; 메모</h2>
-            <p class="p-meta">열려 있는 메모 5개</p>
+            <p class="p-meta">열려 있는 메모 4개</p>
           </div>
         </div>
 
         <ul class="memo">
-          <li><span class="b" aria-hidden="true"></span><span>은파 무료취소 12/18 00시<em>더스테이 은파(강문해변 바로 앞) 12/23~24 예약 확정 — 18시 이후 체크인은 숙소 사전 연락 필수, 취소 기한은 사흘 남았어</em></span></li>
-          <li><span class="b" aria-hidden="true"></span><span>12/17(목) 낮 데이트 코스 고르기<em>후보 3선 — ① 북촌·삼청동·광화문(한옥·전시 → 17:30 광화문 마켓) ② 여의도 더현대 H빌리지 ③ 성수·서울숲·잠실. 오전엔 비, 12시 이후 비 0%</em></span></li>
-          <li><span class="b" aria-hidden="true"></span><span>압구정 이고의원 필러 상담<em>상담실장 없이 김한국 대표원장 1:1 · 3D 얼굴 분석 · 압구정역 4번 출구 도보 1분 — 날짜·시간만 정하면 예약</em></span></li>
-          <li><span class="b" aria-hidden="true"></span><span>12/23 출발 시간 정하기<em>반차 쓰면 15시, 못 쓰면 19시 퇴근 후 출발 — 여행 8일 남았어</em></span></li>
-          <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection 때문에 폰에서 안 열려 — 프로젝트 설정에서 끄면 바로 열려</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>12/17(목) 대실 숙소 고르기<em>일반·스파 — ① 잠실 라운지(몽촌토성역 3분, 4~5시간 45,000~) ② 잠실 어반(스파욕조, 5~6시간 23,850~) ③ 라마다 서울 동대문(4시간 55,000) / 고사양 2PC — ① 길동 오라(RTX 3070·200Hz, 7시간 45,000) ② 천호 이너스(커플PC, 8시간 37,000) ③ 건대 쁠랑(게이밍 2PC, 5시간 30,000) · 모두 12/17 00시 전 무료취소, 내일이야</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>은파 무료취소 12/18 00시 (D-2)<em>더스테이 은파(강문해변 바로 앞) 12/23~24 예약 확정 — 내일 밤 12시 마감. 반차 쓰면 15시 / 못 쓰면 19시 퇴근 후 출발 정하고 18시 이후 체크인은 숙소에 사전 연락</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>압구정 이고의원 필러 상담 예약 여부<em>상담실장 없이 김한국 대표원장 1:1 · 3D 얼굴 분석 · 압구정역 4번 출구 도보 1분 — 날짜·시간만 정하면 예약</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection 때문에 폰에서 안 열려(오늘도 401) — 프로젝트 설정에서 끄면 바로 열려</em></span></li>
         </ul>
 
         <div class="caution" style="margin-top:12px;">
@@ -1656,35 +1655,35 @@
         <div class="brief-state">
           <i aria-hidden="true"></i>
           재이 가동 중
-          <small>12.15 07:13</small>
+          <small>12.16 07:13</small>
         </div>
 
         <ul class="digest">
           <li>
             <button type="button" data-part="weather">
               <span class="di" aria-hidden="true">🌤️</span>
-              <span class="dt">날씨<em>3°C 흐림 · 낮 8° · 시간별 비 0~4% · 미세먼지 좋음(PM10 5)</em></span>
+              <span class="dt">날씨<em>4°C 흐림 · 낮 6° · 오전 9시부터 비(하루 99%) · 미세먼지 좋음(PM10 10)</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="trip">
               <span class="di" aria-hidden="true">🌧️</span>
-              <span class="dt">이번 주<em>화 흐림 · 수·목 비(목 오후 갬) · 금~월 맑고 영하</em></span>
+              <span class="dt">이번 주<em>수 비 · 목 오전까지 비→10시 갬 · 금~토 영하 맑음 · 일~월 눈</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="olive">
               <span class="di" aria-hidden="true">🎂</span>
-              <span class="dt">생일<em>12/24 목 · D-9 · 연말 여행 D-8</em></span>
+              <span class="dt">생일<em>12/24 목 · D-8 · 크리스마스 D-9 · 연말 여행 D-7</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="memo">
               <span class="di" aria-hidden="true">🐶</span>
-              <span class="dt">체크 &amp; 메모<em>은파 무료취소 12/18 · 12/17 낮 데이트 · 이고의원 상담</em></span>
+              <span class="dt">체크 &amp; 메모<em>12/17 대실 숙소 · 은파 무료취소 12/18 00시(내일 밤) · 이고의원 상담</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
