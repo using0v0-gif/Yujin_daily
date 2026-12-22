@@ -6,10 +6,10 @@
   유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
 
   매일 아침 브리핑 때 갱신할 곳 — 같은 값이 여러 자리에 있으니 전부 같이 고칠 것
-  · 스냅샷 날짜(12.22)
-      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.22 07:15 기준'
+  · 스냅샷 날짜(12.23)
+      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.23 07:15 기준'
   · 날씨(잠실동)
-      hero .st.w('잠실 -1°C · 부분 흐림') · pin[data-part=weather] 라벨('날씨 -1°C')
+      hero .st.w('잠실 1°C · 흐림') · pin[data-part=weather] 라벨('날씨 1°C')
       요약카드 .w-temp-sm / .w-meta / .tags  ·  패널 .w-big / .w-feel / .metric / .bar i / .bar-row b / .block-note
   · 이번 주 날씨 (월~일 요일별)
       hero .st.t  ·  요약카드 .mini 3개(.mini-d 요일 / .mini-date / .mini-title / .mini-w)
@@ -19,7 +19,7 @@
       패널 .oy-period / .oy-big / .caution
       [data-dday] 에 실제 날짜(YYYY-MM-DD)를 넣으면 D- 숫자는 스크립트가 계산한다.
   · 체크·메모
-      요약카드 .memo-sm li 4개  ·  패널 .memo li 4개  ·  .p-meta '메모 4개'
+      요약카드 .memo-sm li 5개  ·  패널 .memo li 5개  ·  .p-meta '메모 5개'
   · 브리핑 패널 .digest 의 각 줄 요약 문구와 .brief-state 의 시각
 
   디자인: 크림(#F7F3EC) 바탕 + 화이트 카드(radius 22~24px) · 핑크(#E86A9A) 포인트 · 다크 칩(#1E1E1E)
@@ -1249,25 +1249,25 @@
         <p>재이 가동 중 · <b>4개 파트 대기</b></p>
       </div>
     </div>
-    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.22</span>
+    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.23</span>
   </header>
 
   <nav class="tabs" aria-label="파트 바로가기">
     <button class="tab is-active" type="button" data-part="room">🏠 내 방</button>
     <button class="tab" type="button" data-part="weather">🌤️ 날씨</button>
     <button class="tab" type="button" data-part="trip">🌧️ 이번 주</button>
-    <button class="tab" type="button" data-part="olive">🎂 생일 <span data-dday="2026-12-24">D-2</span></button>
+    <button class="tab" type="button" data-part="olive">🎂 생일 <span data-dday="2026-12-24">D-1</span></button>
     <button class="tab" type="button" data-part="memo">📝 메모</button>
   </nav>
 
   <section class="hero" aria-labelledby="hero-title">
     <span class="eyebrow">WORKSPACE</span>
-    <h2 id="hero-title">유진, 오늘은 <span class="hl">여행 하루 전 화요일</span><br>아침 -1° 부분 흐림, 낮 6°까지</h2>
+    <h2 id="hero-title">유진, 오늘은 <span class="hl">강릉 출발 수요일</span><br>아침 1° 흐림, 낮 8°까지</h2>
     <p class="sub">방 위 핀을 누르면 그 자리의 카드가 바로 열려요.</p>
     <div class="status">
-      <span class="st w"><i aria-hidden="true"></i>잠실 -1°C · 부분 흐림</span>
-      <span class="st t"><i aria-hidden="true"></i>비·눈 0% · PM2.5 보통</span>
-      <span class="st o"><i aria-hidden="true"></i>생일 D-2 · 연말여행 D-1</span>
+      <span class="st w"><i aria-hidden="true"></i>잠실 1°C · 흐림</span>
+      <span class="st t"><i aria-hidden="true"></i>이슬비 43% · PM2.5 보통</span>
+      <span class="st o"><i aria-hidden="true"></i>생일 D-1 · 연말여행 D-DAY</span>
     </div>
   </section>
 
@@ -1283,10 +1283,10 @@
       </picture>
 
       <button class="pin" type="button" data-part="weather" style="top:19%;left:37%" aria-haspopup="dialog">
-        <span aria-hidden="true">🌤️</span> 날씨 -1°C<i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🌤️</span> 날씨 1°C<i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="olive" style="top:46%;left:15%" aria-haspopup="dialog">
-        <span aria-hidden="true">🎂</span> 생일 <span data-dday="2026-12-24">D-2</span><i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🎂</span> 생일 <span data-dday="2026-12-24">D-1</span><i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="brief" style="top:57%;left:42%" aria-haspopup="dialog">
         <span aria-hidden="true">🖥️</span> 브리핑<i class="dot" aria-hidden="true"></i>
@@ -1302,7 +1302,7 @@
 
   <div class="sec">
     <h2>오늘의 일정</h2>
-    <span>12.22 기준</span>
+    <span>12.23 기준</span>
   </div>
 
   <article class="sum">
@@ -1312,46 +1312,46 @@
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <div class="w-row">
-      <span class="w-temp-sm">-1°</span>
-      <span class="w-meta">부분 흐림 · 체감 -1°<br>최저 -1° / 최고 6° · 비·눈 0%</span>
+      <span class="w-temp-sm">1°</span>
+      <span class="w-meta">흐림 · 체감 2°<br>최저 1° / 최고 8° · 이슬비 43%</span>
     </div>
     <div class="tags">
-      <span class="tag">PM10 47 보통</span>
-      <span class="tag">PM2.5 34 보통</span>
-      <span class="tag ok">☁️ 비·눈 0%</span>
+      <span class="tag">PM10 44 보통</span>
+      <span class="tag">PM2.5 33 보통</span>
+      <span class="tag wet">🌦️ 약한 이슬비 43%</span>
     </div>
   </article>
 
   <article class="sum">
     <button class="sum-head" type="button" data-part="trip" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🌧️</span>
-      <span class="sum-tit">이번 주 날씨<em>화~금 마른 하늘 · 크리스마스 맑음 -9~2° · 주말 -12° 한파 · 일~월 눈 39~44%</em></span>
+      <span class="sum-tit">이번 주 날씨<em>수 이슬비 43%(시간별 7%↓) → 목~금 마른 하늘 · 크리스마스 맑음 -10~2° · 주말 -13° 한파 · 일~월 눈 44~55%</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
 
     <div class="mini next">
       <span class="mini-d">오늘</span>
       <span class="mini-txt">
-        <span class="mini-date">12/22 화</span>
-        <span class="mini-title">부분 흐림 · -1~6°, 낮엔 6°까지</span>
+        <span class="mini-date">12/23 수</span>
+        <span class="mini-title">흐림 · 1~8°, 여행 출발일</span>
       </span>
-      <span class="mini-w"><b>0%</b>비·눈 없음</span>
+      <span class="mini-w"><b>43%</b>약한 이슬비</span>
     </div>
 
     <div class="mini">
       <span class="mini-d">내일</span>
       <span class="mini-txt">
-        <span class="mini-date">12/23 수</span>
-        <span class="mini-title">흐림 · 1~7°, 여행 출발일</span>
+        <span class="mini-date">12/24 목</span>
+        <span class="mini-title">흐림 · -1~5°, 생일·크리스마스 이브</span>
       </span>
-      <span class="mini-w"><b>36%</b>비·눈 약함</span>
+      <span class="mini-w"><b>0%</b>비·눈 없음</span>
     </div>
 
     <div class="mini">
       <span class="mini-d">모레</span>
       <span class="mini-txt">
-        <span class="mini-date">12/24 목</span>
-        <span class="mini-title">흐림 · 0~5°, 생일·크리스마스 이브</span>
+        <span class="mini-date">12/25 금</span>
+        <span class="mini-title">부분 흐림 · -10~2°, 크리스마스·한파</span>
       </span>
       <span class="mini-w"><b>0%</b>비·눈 없음</span>
     </div>
@@ -1361,15 +1361,15 @@
     <button class="sum-head" type="button" data-part="olive" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🎂</span>
       <span class="sum-tit">유진 생일<em>12/24 목 · 크리스마스 이브</em></span>
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2026-12-24">D-2</span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2026-12-24">D-1</span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <p class="oy-row"><span class="oy-period">12월 24일 목요일 · 크리스마스 이브</span></p>
     <p class="oy-big">12.24 <b>목</b></p>
     <div class="tags" style="margin-top:2px;">
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">크리스마스 <span data-dday="2026-12-25">D-3</span></span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">크리스마스 <span data-dday="2026-12-25">D-2</span></span>
       <span class="tag">연휴 12/24~25</span>
-      <span class="tag">연말여행 <span data-dday="2026-12-23">D-1</span></span>
+      <span class="tag">연말여행 <span data-dday="2026-12-23">D-DAY</span></span>
     </div>
     <div class="caution">
       <span aria-hidden="true">🎁</span>
@@ -1380,21 +1380,22 @@
   <article class="sum">
     <button class="sum-head" type="button" data-part="memo" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🐶</span>
-      <span class="sum-tit">체크 &amp; 메모<em>4개</em></span>
+      <span class="sum-tit">체크 &amp; 메모<em>5개</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <ul class="memo-sm">
-      <li><span class="b" aria-hidden="true"></span><span>강릉 은파 D-1 · 출발 시간 확정<em>12/21 ‘반’이라고만 답해 15시 반차 출발 쪽 — 하남 출발 2시간 20분(17:20 도착), 18시 이후 체크인은 숙소에 사전 연락. 무료취소 기한(12/18 00:00)은 지나 예약 유지 중</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>강릉 은파 오늘 출발 · 체크인 사전 연락 &amp; 주차 확인<em>18시 이후 도착하면 숙소에 미리 연락 · 무료 주차 확인 — 무료취소 기한(12/18 00:00)은 지나 예약 유지 중</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>출발 시간 — 15시 반차 vs 19시 퇴근<em>12/21 ‘반’이라고만 답해 15시 반차 쪽 · 하남 출발 2시간 20분(17:20 도착) — 오늘 확정 답이 아직 없어</em></span></li>
       <li><span class="b" aria-hidden="true"></span><span>강릉 추가 릴스 장소 동선 확정<em>릴스 3건에서 새 장소 14곳 — 3곳은 코스에 넣었고, 나머지 11곳 중 고르면 15시 출발 동선에 끼워 네이버지도 링크까지 정리</em></span></li>
       <li><span class="b" aria-hidden="true"></span><span>연말 스케일링 · 이고의원 상담 예약<em>건강보험 스케일링은 12/31 마감 — 치과만 정하면 예약 / 이고의원은 김한국 원장 1:1 · 3D 분석, 날짜만 정하면 예약</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/22 07:14 확인도 401, 설정에서 끄면 폰에서 바로 열려</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/23 07:14 확인도 401, 설정에서 끄면 폰에서 바로 열려</em></span></li>
     </ul>
   </article>
 
   <footer>
     <span>Made by 재이 (ㅈ)</span>
     <span class="heart" aria-hidden="true">♥</span>
-    <span>12.22 07:15 스냅샷</span>
+    <span>12.23 07:15 스냅샷</span>
   </footer>
 
 </main>
@@ -1421,62 +1422,62 @@
           <span class="p-ico" aria-hidden="true">🌤️</span>
           <div>
             <h2 id="t-weather">오늘 날씨</h2>
-            <p class="p-meta">잠실동 · 12.22 07:15 기준</p>
+            <p class="p-meta">잠실동 · 12.23 07:15 기준</p>
           </div>
         </div>
 
         <div class="w-hero">
           <div>
-            <div class="w-big">-1<span>°</span><em>부분 흐림</em></div>
-            <p class="w-feel">체감 -1°C · 낮 6°까지 · 하루 비·눈 0%(낮 0%)</p>
+            <div class="w-big">1<span>°</span><em>흐림</em></div>
+            <p class="w-feel">체감 2°C · 낮 8°까지 · 하루 이슬비 43%(낮 29%·밤 20%)</p>
           </div>
-          <span class="tag ok">비·눈 0%</span>
+          <span class="tag wet">이슬비 43%</span>
         </div>
 
         <div class="metric">
-          <div><span>최저</span><b>-1°</b></div>
-          <div><span>최고</span><b>6°</b></div>
-          <div><span>습도</span><b>85%</b></div>
+          <div><span>최저</span><b>1°</b></div>
+          <div><span>최고</span><b>8°</b></div>
+          <div><span>습도</span><b>87%</b></div>
         </div>
 
         <div class="block">
           <p class="block-tit">미세먼지 <span class="tag">PM10 보통</span> <span class="tag">PM2.5 보통</span></p>
           <div class="bar-row">
             <span class="bar-lab">PM10</span>
-            <span class="bar"><i style="width:71%"></i></span>
-            <b>47</b>
+            <span class="bar"><i style="width:66%"></i></span>
+            <b>44</b>
           </div>
           <div class="bar-row">
             <span class="bar-lab">PM2.5</span>
-            <span class="bar"><i style="width:51%"></i></span>
-            <b>34</b>
+            <span class="bar"><i style="width:50%"></i></span>
+            <b>33</b>
           </div>
-          <p class="block-note" style="background:var(--blue-soft);color:var(--blue);">🙂 PM10 47 보통 · PM2.5 34 보통 (24시간 예측도 둘 다 보통) · 송파구(삼전동 주민센터) 07:00 관측 — 어제(39·26)보다 올라왔지만 둘 다 보통이야. 예민하면 마스크 챙겨</p>
+          <p class="block-note" style="background:var(--blue-soft);color:var(--blue);">🙂 PM10 44 보통 · PM2.5 33 보통 (24시간 예측도 둘 다 보통) · 송파구(삼전동 주민센터) 06:00 관측 — 어제(47·34)보다 조금 내려왔지만 둘 다 보통이야. 예민하면 마스크 챙겨</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">오늘 흐름</p>
-          <p class="day-note" style="margin:0;">07~08시 -1° 부분 흐림 · 09시 0° 부분 흐림 · 10시 1° 부분 흐림 · 11시 3° 대체로 흐림 · 12시 4° 흐림 · 13시 5° 흐림 · 14시 6° 흐림 · 15시 6° 부분 흐림 · 16시 6° 대체로 맑음 · 17시 5° 부분 흐림 · 18~19시 4° 부분 흐림 · 20시 3° 부분 흐림 · 21시 3° 대체로 흐림 · 22시 2° 흐림 · 23시 2° 대체로 흐림 — 시간별 비·눈은 하루 종일 0%야(하루 0%·낮 0% 예보). 아침 -1°(05~08시)가 제일 춥고 오후 2~4시 6°가 최고야</p>
+          <p class="day-note" style="margin:0;">07~08시 1° 흐림 · 09시 2° 흐림 · 10시 3° 이슬비(7%) · 11시 4° 대체로 흐림(2%) · 12시 6° 대체로 흐림 · 13시 7° 대체로 흐림 · 14시 7° 흐림 · 15시 8° 대체로 흐림 · 16~17시 7° 대체로 흐림 · 18시 6° 대체로 흐림 · 19시 6° 이슬비(7%) · 20시 6° 대체로 흐림 · 21시 5° 이슬비(6%) · 22시 5° 대체로 흐림 · 23시 5° 부분 흐림 — 시간별 강수확률은 10시·19시 7%, 21시 6%, 11시 2%뿐이야(하루 43%·낮 29% 예보). 아침 1~2°가 제일 춥고 오후 3시 8°가 최고야</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">아침 · 저녁</p>
-          <p class="day-note" style="margin:0;">아침 -1°·체감 -1°·습도 85%·바람 남동 3km/h · 낮 바람 3~6km/h · 해는 07:42에 뜨고 17:17에 져 — 아침 -1°로 어제(-6°)보다 5° 올라 한결 덜 추워. 오전 부분 흐림 → 낮 12~14시 흐림 → 오후 늦게 맑게 개어. 그래도 아침은 영하니 목도리 챙겨</p>
+          <p class="day-note" style="margin:0;">아침 1°·체감 2°·습도 87%·바람 동 4km/h · 낮 바람 4~7km/h · 해는 07:43에 뜨고 17:17에 져 — 어제 아침(-1°)보다 2° 올라 영상으로 출발. 오전 흐림 → 낮 3시 8° → 저녁 5~6°. 가끔 약한 이슬비가 뿌릴 수 있으니 우산 하나 챙겨</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">내일(수) 잠실</p>
-          <p class="day-note" style="margin:0;">최저 1° / 최고 7° · 흐림 · 비·눈 36%(낮 0%·밤 10%) — 시간별로는 밤 22시 3%뿐이라 사실상 마른 하늘. 아침 1°로 영상이고 낮 7°까지 올라 — 여행 출발일이라 이동은 비 걱정 없어</p>
+          <p class="block-tit">내일(목) 잠실</p>
+          <p class="day-note" style="margin:0;">최저 -1° / 최고 5° · 흐림 · 비·눈 0% — 아침 -1°로 다시 영하지만 낮 5°까지 올라. 비·눈 없이 마른 하늘 — 생일 아침 바다 보기엔 괜찮아</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">이번 주 12/22(화)~28(월) <span class="tag warn">주말 한파</span></p>
-          <p class="day-note" style="margin:0;">잠실 화 -1° / 6° 0% · 수 1° / 7° 36%(밤 22시 3%) · 목 0° / 5° 0% · 금(크리스마스) -9° / 2° 0% · 토 -12° / -7° 0% · 일 -12° / -2° 눈 39%(오후 4시~저녁 16%) · 월 -7° / -2° 눈발 44%(새벽 1~4시 17%) — 화~금은 비·눈 없이 마른 하늘, 크리스마스는 눈 대신 맑음이지만 -9°로 급격히 추워지고 토요일 -12° 한파가 와. 일요일 저녁~월요일 새벽에 눈발. 강릉은 12/23~24 0%</p>
+          <p class="block-tit">이번 주 12/23(수)~29(화) <span class="tag warn">주말 한파</span></p>
+          <p class="day-note" style="margin:0;">잠실 수 1° / 8° 이슬비 43%(시간별 7%↓) · 목 -1° / 5° 0% · 금(크리스마스) -10° / 2° 0% · 토 -13° / -6° 0% · 일 -12° / -3° 눈 44%(오후 4~6시 18~19%) · 월 -6° / 0° 눈 55%(새벽 1~7시 19%) · 화 -8° / 0° 0% — 수요일 약한 이슬비만 지나면 목~금은 마른 하늘, 크리스마스부터 한파가 시작돼 토요일 아침 -13°로 가장 춥고 일요일 오후~월요일 새벽에 눈이 와. 강릉은 12/23~24 0%</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">여행 출발일 12/23(수) <span class="tag">D-1</span></p>
-          <p class="day-note" style="margin:0;">강릉 12/23 흐림 -1° / 7° · 하루 0% · 12/24(목) 대체로 흐림 0° / 7° · 하루 0% — 출발일도 생일 낮·저녁도 비·눈 걱정 없어. 1~2일 남은 예보라 참고만. 12/25(금)은 잠실 0% · 강릉 눈발 49%(밤 53%)</p>
+          <p class="block-tit">여행 출발일 12/23(수) <span class="tag">D-DAY</span></p>
+          <p class="day-note" style="margin:0;">강릉 12/23 흐림 0° / 8° · 하루 0% · 12/24(목) 대체로 흐림 0° / 6° · 하루 0% — 출발일도 생일 낮·저녁도 비·눈 걱정 없어. 12/25(금)은 잠실 0% · 강릉 눈발 46%(밤 37%)</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">AirKorea</a></p>
@@ -1488,33 +1489,21 @@
           <span class="p-ico" aria-hidden="true">🌧️</span>
           <div>
             <h2 id="t-trip">이번 주 날씨</h2>
-            <p class="p-meta">잠실동 · 12.22(화)~12.28(월) · 화~금 마른 하늘 · 크리스마스 맑음 -9~2° · 주말 -12° 한파 · 일~월 눈 39~44%</p>
+            <p class="p-meta">잠실동 · 12.23(수)~12.29(화) · 수 이슬비 43%(시간별 7%↓) · 목~금 마른 하늘 · 크리스마스 맑음 -10~2° · 주말 -13° 한파 · 일~월 눈 44~55%</p>
           </div>
         </div>
 
         <div class="day next">
-          <span class="day-d">화</span>
-          <div class="day-body">
-            <p class="day-date">12/22 <span>오늘</span></p>
-            <p class="day-title">-1° / 6° · 부분 흐림</p>
-            <div class="tags">
-              <span class="tag ok">비·눈 0%</span>
-              <span class="tag">PM2.5 보통</span>
-            </div>
-            <p class="day-note">아침 -1°·체감 -1°에서 낮 6°까지 · 하루 0%인 마른 하늘 — 오전 부분 흐림 → 낮 12~14시 흐림 → 16시 잠깐 맑음 → 저녁 3~4°. 어제(-6°)보다 5° 올라 한결 덜 추워</p>
-          </div>
-        </div>
-
-        <div class="day">
           <span class="day-d">수</span>
           <div class="day-body">
-            <p class="day-date">12/23</p>
-            <p class="day-title">1° / 7° · 흐림</p>
+            <p class="day-date">12/23 <span>오늘</span></p>
+            <p class="day-title">1° / 8° · 흐림</p>
             <div class="tags">
-              <span class="tag wet">비·눈 36%</span>
+              <span class="tag wet">이슬비 43%</span>
+              <span class="tag">PM2.5 보통</span>
               <span class="tag">여행 출발</span>
             </div>
-            <p class="day-note">여행 출발일 · 아침 1°로 영상, 낮 7°까지 올라 흐림 — 하루 36%지만 낮 0%, 시간별로도 밤 22시 3%뿐이라 이동은 비 걱정 없어. 강릉은 흐림 -1° / 7° 0%</p>
+            <p class="day-note">아침 1°·체감 2°에서 낮 3시 8°까지 · 하루 43%지만 시간별로는 10시·19시 7%, 21시 6%뿐인 약한 이슬비 — 오전부터 흐리고 오후 3시 8° → 저녁 5~6°. 강릉은 흐림 0° / 8° 0%</p>
           </div>
         </div>
 
@@ -1522,12 +1511,12 @@
           <span class="day-d">목</span>
           <div class="day-body">
             <p class="day-date">12/24</p>
-            <p class="day-title">0° / 5° · 흐림</p>
+            <p class="day-title">-1° / 5° · 흐림</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
               <span class="tag">생일</span>
             </div>
-            <p class="day-note">생일·크리스마스 이브 · 잠실 하루 0% — 강릉도 대체로 흐림 0° / 7° 하루 0%, 생일 낮·저녁 산책은 눈·비 걱정 없어</p>
+            <p class="day-note">생일·크리스마스 이브 · 잠실 하루 0%, 아침 -1°로 영하 출발 후 낮 5° — 강릉도 대체로 흐림 0° / 6° 하루 0%, 생일 낮·저녁 산책은 눈·비 걱정 없어</p>
           </div>
         </div>
 
@@ -1535,13 +1524,13 @@
           <span class="day-d">금</span>
           <div class="day-body">
             <p class="day-date">12/25</p>
-            <p class="day-title">-9° / 2° · 부분 흐림</p>
+            <p class="day-title">-10° / 2° · 부분 흐림</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
               <span class="tag">크리스마스</span>
               <span class="tag warn">한파</span>
             </div>
-            <p class="day-note">크리스마스 · 눈은 빠지고 주말 한파의 시작 — 아침 -1°, 낮 2°, 밤 -8°까지 떨어지고 오후 바람 17~21km/h로 강해져. 강릉은 눈발 49%(밤 53%)</p>
+            <p class="day-note">크리스마스 · 눈 없이 맑고 한파 시작 — 아침 -1°, 낮 2°, 밤 -9°까지 떨어지고 오후 바람 17~23km/h로 강해져. 강릉은 눈발 46%(밤 37%)</p>
           </div>
         </div>
 
@@ -1549,12 +1538,12 @@
           <span class="day-d">토</span>
           <div class="day-body">
             <p class="day-date">12/26</p>
-            <p class="day-title">-12° / -7° · 맑음</p>
+            <p class="day-title">-13° / -6° · 맑음</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
               <span class="tag warn">한파</span>
             </div>
-            <p class="day-note">비·눈 0% · 이번 주 가장 추운 한파 절정 — 최저 -12° / 최고 -7°에 바람 14~18km/h. 강릉은 눈발 57%(-10° / -4°, 새벽 15~19%)</p>
+            <p class="day-note">비·눈 0% · 이번 주 가장 추운 한파 절정 — 아침 -13° / 낮 -6°에 바람 14~17km/h. 강릉은 눈발 47%(-10° / -4°)</p>
           </div>
         </div>
 
@@ -1562,12 +1551,12 @@
           <span class="day-d">일</span>
           <div class="day-body">
             <p class="day-date">12/27</p>
-            <p class="day-title">-12° / -2° · 눈 39%</p>
+            <p class="day-title">-12° / -3° · 눈 44%</p>
             <div class="tags">
-              <span class="tag wet">눈 39%</span>
+              <span class="tag wet">눈 44%</span>
               <span class="tag warn">한파</span>
             </div>
-            <p class="day-note">아침 -12°로 한파가 이어지다 낮 -2°까지 · 오후 4시~저녁 눈발(최대 16%, 밤 42%) — 강릉은 맑음 -10° / -2°(밤 눈발 31%)</p>
+            <p class="day-note">아침 -12°로 한파가 이어지다 낮 -3°까지 · 오후 4시~저녁 눈(16시 13% → 17시 18% → 18시 19%, 밤 8~12%) — 강릉은 맑음 -9° / -1°(밤 눈발 30%)</p>
           </div>
         </div>
 
@@ -1575,17 +1564,29 @@
           <span class="day-d">월</span>
           <div class="day-body">
             <p class="day-date">12/28</p>
-            <p class="day-title">-7° / -2° · 눈발 44%</p>
+            <p class="day-title">-6° / 0° · 눈 55%</p>
             <div class="tags">
-              <span class="tag wet">눈발 44%</span>
+              <span class="tag wet">눈 55%</span>
             </div>
-            <p class="day-note">한파가 조금 누그러져 -7° / -2° · 새벽 1~4시 눈발(최대 17%), 오전 8시까지 7~9% 후 9시부터 맑아져 — 강릉은 눈발 45%(-6° / 0°)</p>
+            <p class="day-note">한파가 조금 누그러져 -6° / 0° · 새벽 1~7시 눈(최대 19%), 오전 9~11시 7~11% 후 낮부터 맑아져 — 강릉은 눈발 46%(-4° / 2°)</p>
+          </div>
+        </div>
+
+        <div class="day">
+          <span class="day-d">화</span>
+          <div class="day-body">
+            <p class="day-date">12/29</p>
+            <p class="day-title">-8° / 0° · 대체로 맑음</p>
+            <div class="tags">
+              <span class="tag ok">비·눈 0%</span>
+            </div>
+            <p class="day-note">아침 -8°로 춥지만 낮 0°까지 · 비·눈 0%로 맑은 하늘 — 강릉도 대체로 맑음 -5° / 2° 0%</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:12px;">
           <p class="block-tit">여행 기간 12/23~24</p>
-          <p class="day-note" style="margin:0;">12/23(수) 잠실 1° / 7° 흐림 36%(낮 0%) · 강릉 -1° / 7° 흐림 0% / 12/24(목) 잠실 0° / 5° 흐림 0% · 강릉 0° / 7° 대체로 흐림 0% — 출발일도 생일 낮·저녁도 비·눈 없어. 1~2일 남은 예보라 참고만</p>
+          <p class="day-note" style="margin:0;">12/23(수) 잠실 1° / 8° 흐림 43%(시간별 7%↓) · 강릉 0° / 8° 흐림 0% / 12/24(목) 잠실 -1° / 5° 흐림 0% · 강릉 0° / 6° 대체로 흐림 0% — 출발일도 생일 낮·저녁도 비·눈 없어. 강릉 예보는 오늘·내일까지라 이제 거의 확정이야</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a></p>
@@ -1597,28 +1598,28 @@
           <span class="p-ico" aria-hidden="true">🎂</span>
           <div>
             <h2 id="t-olive">생일·연말 여행</h2>
-            <p class="p-meta">12/24(목) · 크리스마스 이브 · 오늘부터 2일 남았어요</p>
+            <p class="p-meta">12/24(목) · 크리스마스 이브 · 오늘부터 1일 남았어요</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:0;background:linear-gradient(155deg,#FFF6FA,#FFF);">
           <p class="oy-row"><span class="oy-period">2026.12.24 목</span></p>
-          <p class="oy-big">D-<b>2</b></p>
-          <p class="day-note" style="margin:-6px 0 11px;">12/22 기준 · 2일 남았어</p>
+          <p class="oy-big">D-<b>1</b></p>
+          <p class="day-note" style="margin:-6px 0 11px;">12/23 기준 · 1일 남았어</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">크리스마스 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2026-12-25">D-3</span></span></p>
-          <p class="day-note" style="margin:0;">12/25 금 · 생일 바로 다음 날 — 연휴 12/24~25 · 잠실 눈은 빠지고 맑음 0%(-9° / 2°, 오후 바람 17~21km/h)</p>
+          <p class="block-tit">크리스마스 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2026-12-25">D-2</span></span></p>
+          <p class="day-note" style="margin:0;">12/25 금 · 생일 바로 다음 날 — 연휴 12/24~25 · 잠실 눈 없이 맑음 0%(최저 -10° / 최고 2°, 오후 바람 17~23km/h 한파 시작)</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">연말 여행 <span class="tag">12/23~25 · <span data-dday="2026-12-23">D-1</span></span></p>
-          <p class="day-note" style="margin:0;">23일 반차 15시(하남 출발 2시간 20분·17:20 도착) 또는 19시 퇴근 후 강릉으로 · 24일 생일 아침 바다 — 숙소는 예약 끝, 출발 시간 확정과 18시 이후 체크인 연락만 남았어</p>
-          <p class="day-note" style="margin:6px 0 0;">숙소 — 더스테이 은파(강문해변 바로 앞, 평점 4.9, 무료 주차) 예약 유지 중 · 무료취소 기한은 12/18 00:00에 지났어 · 18시 이후 체크인은 숙소에 미리 연락 필수</p>
+          <p class="block-tit">연말 여행 <span class="tag">12/23~25 · <span data-dday="2026-12-23">D-DAY</span></span></p>
+          <p class="day-note" style="margin:0;">오늘 출발! 반차 15시(하남 출발 2시간 20분·17:20 도착)면 18시 이후 체크인 사전 연락, 19시 퇴근이면 늦게 도착하니 미리 연락 — 24일 생일 아침 바다. 출발 시간 확정 답은 아직 없어</p>
+          <p class="day-note" style="margin:6px 0 0;">숙소 — 더스테이 은파(강문해변 바로 앞, 평점 4.9, 무료 주차) 예약 유지 중 · 무료취소 기한은 12/18 00:00에 지났어 · 18시 이후 체크인은 숙소에 미리 연락 필수, 주차 가능 여부도 함께 확인</p>
           <p class="day-note" style="margin:6px 0 0;">코스 — 15시 반차 출발 기준 최종 동선 완성(네이버지도 링크 14곳) · 23일 밤 남문칼국수·중앙시장 간식·어장·계꼬닭 / 24일 강문옛태광식당·최일순손두부 → 마더커피 강문점·엔드 투 앤드·카페 NOOK → 중앙시장 먹거리 투어(만동제과·모찌떡방·길감자·사임당오징어순대·부산어묵) → 저녁 방파제회센타 25호(주문진) 또는 썸머키친·형제수산 · 수 휴무 형제수산·썸머키친, 목 휴무 육영·사계절탕수육은 빼놨어</p>
           <p class="day-note" style="margin:6px 0 0;">추가 릴스 — @onel.mukja·@yourmy_trip·@nkhk0207h에서 새 장소 14곳 중 3곳은 코스에 넣었어 · 나머지 11곳(유리알 유희·강문상점·강문모퉁이·이츠모라멘·라 몬타냐·동해기정·바이닐 강릉·최일순짬뽕순두부·하월당·카페 툇마루·윤슬서림)은 고르면 동선에 끼워서 링크까지 정리할게</p>
-          <p class="day-note" style="margin:6px 0 0;">날씨 — 12/23(수) 강릉 흐림 -1° / 7° 하루 0%, 12/24(목) 대체로 흐림 0° / 7° 하루 0% · 출발일도 생일 낮·저녁도 비·눈 걱정 없어</p>
+          <p class="day-note" style="margin:6px 0 0;">날씨 — 12/23(수) 강릉 흐림 0° / 8° 하루 0%, 12/24(목) 대체로 흐림 0° / 6° 하루 0% · 출발일도 생일 낮·저녁도 비·눈 걱정 없어</p>
         </div>
 
         <div class="caution" style="background:var(--pink-soft);border-color:#F7D3E2;color:#A24C72;">
@@ -1633,15 +1634,16 @@
           <span class="p-ico" aria-hidden="true">🐶</span>
           <div>
             <h2 id="t-memo">체크 &amp; 메모</h2>
-            <p class="p-meta">열려 있는 메모 4개</p>
+            <p class="p-meta">열려 있는 메모 5개</p>
           </div>
         </div>
 
         <ul class="memo">
-          <li><span class="b" aria-hidden="true"></span><span>강릉 은파 D-1 · 출발 시간 확정<em>12/21 ‘반’이라고만 답해 15시 반차 출발 쪽 · 하남 15시 출발 예측 2시간 20분(17:20 도착) · 18시 이후 체크인은 숙소에 사전 연락 — 무료취소 기한(12/18 00:00)은 지나 예약 유지 중</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>강릉 은파 오늘 출발 · 체크인 사전 연락 &amp; 주차 확인<em>18시 이후 도착하면 더스테이 은파에 미리 연락 · 무료 주차 확인 — 무료취소 기한(12/18 00:00)은 지나 예약 유지 중</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>출발 시간 — 15시 반차 vs 19시 퇴근<em>12/21 ‘반’이라고만 답해 15시 반차 출발 쪽 · 하남 15시 출발 예측 2시간 20분(17:20 도착) — 오늘 아침까지 확정 답이 없어</em></span></li>
           <li><span class="b" aria-hidden="true"></span><span>강릉 추가 릴스 장소 동선 확정<em>릴스 3건(@onel.mukja·@yourmy_trip·@nkhk0207h)에서 새 장소 14곳 — 3곳은 코스에 넣었고, 나머지 11곳(유리알 유희·강문상점·강문모퉁이·이츠모라멘·라 몬타냐·동해기정·바이닐 강릉·최일순짬뽕순두부·하월당·카페 툇마루·윤슬서림) 중 고르면 15시 출발 동선에 끼워 네이버지도 링크까지 정리</em></span></li>
           <li><span class="b" aria-hidden="true"></span><span>연말 스케일링 · 이고의원 상담 예약<em>건강보험 스케일링은 12/31 마감 — 치과만 정하면 예약 / 압구정 이고의원은 김한국 대표원장 1:1 · 3D 얼굴 분석 · 압구정역 4번 출구 도보 1분, 날짜·시간만 정하면 예약</em></span></li>
-          <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/22 07:14 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
+          <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/23 07:14 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
         </ul>
 
         <div class="caution" style="margin-top:12px;">
@@ -1663,35 +1665,35 @@
         <div class="brief-state">
           <i aria-hidden="true"></i>
           재이 가동 중
-          <small>12.22 07:15</small>
+          <small>12.23 07:15</small>
         </div>
 
         <ul class="digest">
           <li>
             <button type="button" data-part="weather">
               <span class="di" aria-hidden="true">🌤️</span>
-              <span class="dt">날씨<em>-1°C 부분 흐림 · 낮 6° · 비·눈 0% · PM10 47 보통 / PM2.5 34 보통</em></span>
+              <span class="dt">날씨<em>1°C 흐림 · 낮 8° · 이슬비 43%(시간별 7%↓) · PM10 44 보통 / PM2.5 33 보통</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="trip">
               <span class="di" aria-hidden="true">🌧️</span>
-              <span class="dt">이번 주<em>화~금 마른 하늘 · 크리스마스 맑음 -9~2° · 주말 -12° 한파 · 일~월 눈 39~44%</em></span>
+              <span class="dt">이번 주<em>수 이슬비 43% → 목~금 마른 하늘 · 크리스마스 맑음 -10~2° · 주말 -13° 한파 · 일~월 눈 44~55%</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="olive">
               <span class="di" aria-hidden="true">🎂</span>
-              <span class="dt">생일<em>12/24 목 · D-2 · 크리스마스 D-3 · 연말 여행 D-1</em></span>
+              <span class="dt">생일<em>12/24 목 · D-1 · 크리스마스 D-2 · 연말 여행 D-DAY</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="memo">
               <span class="di" aria-hidden="true">🐶</span>
-              <span class="dt">체크 &amp; 메모<em>은파 출발 시간 확정·체크인 연락 · 추가 릴스 동선 확정 · 스케일링·이고의원 상담 · 401(오늘도 잠김)</em></span>
+              <span class="dt">체크 &amp; 메모<em>은파 체크인·주차 연락 · 15시 반차 vs 19시 퇴근 · 추가 릴스 동선 · 스케일링·이고의원 상담 · 401(오늘도 잠김)</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
