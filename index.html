@@ -6,10 +6,10 @@
   유진의 방 · 인터랙티브 룸 맵 대시보드 (단일 파일 · 외부 리소스 없음)
 
   매일 아침 브리핑 때 갱신할 곳 — 같은 값이 여러 자리에 있으니 전부 같이 고칠 것
-  · 스냅샷 날짜(12.31)
-      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '12.31 07:15 기준'
+  · 스냅샷 날짜(01.01)
+      .snap  ·  .sec span  ·  footer 마지막 span  ·  .p-meta 의 '01.01 07:20 기준'
   · 날씨(잠실동)
-      hero .st.w('잠실 -2°C · 대체로 흐림 · 체감 -1°') · pin[data-part=weather] 라벨('날씨 -2°C')
+      hero .st.w('잠실 -13°C · 맑음 · 체감 -21°') · pin[data-part=weather] 라벨('날씨 -13°C')
       요약카드 .w-temp-sm / .w-meta / .tags  ·  패널 .w-big / .w-feel / .metric / .bar i / .bar-row b / .block-note
   · 이번 주 날씨 (오늘~7일 요일별)
       hero .st.t  ·  요약카드 .mini 3개(.mini-d 요일 / .mini-date / .mini-title / .mini-w)
@@ -1249,25 +1249,25 @@
         <p>재이 가동 중 · <b>4개 파트 대기</b></p>
       </div>
     </div>
-    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 12.31</span>
+    <span class="snap"><i aria-hidden="true"></i>SNAPSHOT · 01.01</span>
   </header>
 
   <nav class="tabs" aria-label="파트 바로가기">
     <button class="tab is-active" type="button" data-part="room">🏠 내 방</button>
     <button class="tab" type="button" data-part="weather">🌤️ 날씨</button>
     <button class="tab" type="button" data-part="trip">🌧️ 이번 주</button>
-    <button class="tab" type="button" data-part="olive">🎉 새해 <span data-dday="2027-01-01">D-1</span></button>
+    <button class="tab" type="button" data-part="olive">🎉 새해 <span data-dday="2027-01-01">D-DAY</span></button>
     <button class="tab" type="button" data-part="memo">📝 메모</button>
   </nav>
 
   <section class="hero" aria-labelledby="hero-title">
     <span class="eyebrow">WORKSPACE</span>
-    <h2 id="hero-title">유진, 오늘은 <span class="hl">목요일</span><br>아침 -2° 흐림, 낮 3° 눈</h2>
+    <h2 id="hero-title">유진, 오늘은 <span class="hl">금요일</span><br>아침 -13° 맑음, 낮 -6° 강추위</h2>
     <p class="sub">방 위 핀을 누르면 그 자리의 카드가 바로 열려요.</p>
     <div class="status">
-      <span class="st w"><i aria-hidden="true"></i>잠실 -2°C · 대체로 흐림 · 체감 -1°</span>
-      <span class="st t"><i aria-hidden="true"></i>PM2.5 21 보통 · 눈 65%</span>
-      <span class="st o"><i aria-hidden="true"></i>연말 D-DAY · 제주 2일차 · 귀경 D-1</span>
+      <span class="st w"><i aria-hidden="true"></i>잠실 -13°C · 맑음 · 체감 -21°</span>
+      <span class="st t"><i aria-hidden="true"></i>PM2.5 9 좋음 · 강수 0%</span>
+      <span class="st o"><i aria-hidden="true"></i>새해 D-DAY · 제주 귀경 D-DAY</span>
     </div>
   </section>
 
@@ -1283,10 +1283,10 @@
       </picture>
 
       <button class="pin" type="button" data-part="weather" style="top:19%;left:37%" aria-haspopup="dialog">
-        <span aria-hidden="true">🌤️</span> 날씨 -2°C<i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🌤️</span> 날씨 -13°C<i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="olive" style="top:46%;left:15%" aria-haspopup="dialog">
-        <span aria-hidden="true">🎉</span> 새해 <span data-dday="2027-01-01">D-1</span><i class="dot" aria-hidden="true"></i>
+        <span aria-hidden="true">🎉</span> 새해 <span data-dday="2027-01-01">D-DAY</span><i class="dot" aria-hidden="true"></i>
       </button>
       <button class="pin" type="button" data-part="brief" style="top:57%;left:42%" aria-haspopup="dialog">
         <span aria-hidden="true">🖥️</span> 브리핑<i class="dot" aria-hidden="true"></i>
@@ -1302,7 +1302,7 @@
 
   <div class="sec">
     <h2>오늘의 일정</h2>
-    <span>12.31 기준</span>
+    <span>01.01 기준</span>
   </div>
 
   <article class="sum">
@@ -1312,38 +1312,38 @@
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <div class="w-row">
-      <span class="w-temp-sm">-2°</span>
-      <span class="w-meta">대체로 흐림 · 체감 -1°<br>최저 -9° / 최고 3° · 눈 65%</span>
+      <span class="w-temp-sm">-13°</span>
+      <span class="w-meta">맑음 · 체감 -21°<br>최저 -13° / 최고 -6° · 강수 0%</span>
     </div>
     <div class="tags">
-      <span class="tag">PM10 31 보통</span>
-      <span class="tag">PM2.5 21 보통</span>
-      <span class="tag wet">🌨️ 눈 65%</span>
-      <span class="tag">제주 2일차</span>
+      <span class="tag ok">PM10 26 좋음</span>
+      <span class="tag ok">PM2.5 9 좋음</span>
+      <span class="tag warn">한파주의보</span>
+      <span class="tag">제주 귀경 D-DAY</span>
     </div>
   </article>
 
   <article class="sum">
     <button class="sum-head" type="button" data-part="trip" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🌧️</span>
-      <span class="sum-tit">이번 주 날씨<em>목 눈 65% → 새해 -13° 맑음 → 주말 -10° 구름조금</em></span>
+      <span class="sum-tit">이번 주 날씨<em>금 맑음 강추위 → 토 대체로 맑음 → 일 밤 눈날림</em></span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
 
     <div class="mini next">
       <span class="mini-d">오늘</span>
       <span class="mini-txt">
-        <span class="mini-date">12/31 목</span>
-        <span class="mini-title">눈 · -9~3° · 14~16시 39~53% · 연말 마지막 날</span>
+        <span class="mini-date">01/01 금</span>
+        <span class="mini-title">맑음 · -13~-6° · 한파주의보 · 제주 귀경</span>
       </span>
-      <span class="mini-w"><b>65%</b>눈</span>
+      <span class="mini-w"><b>0%</b>비·눈 없음</span>
     </div>
 
     <div class="mini">
       <span class="mini-d">내일</span>
       <span class="mini-txt">
-        <span class="mini-date">01/01 금</span>
-        <span class="mini-title">맑음 · -13~-6° · 아침 -13° · 제주 귀경</span>
+        <span class="mini-date">01/02 토</span>
+        <span class="mini-title">대체로 맑음 · -10~-4° · 강수 0%</span>
       </span>
       <span class="mini-w"><b>0%</b>비·눈 없음</span>
     </div>
@@ -1351,32 +1351,32 @@
     <div class="mini">
       <span class="mini-d">모레</span>
       <span class="mini-txt">
-        <span class="mini-date">01/02 토</span>
-        <span class="mini-title">구름조금 · -10~-3°, 강수 0%</span>
+        <span class="mini-date">01/03 일</span>
+        <span class="mini-title">구름조금 · -12~-1° · 밤 눈날림(22~23시 6%)</span>
       </span>
-      <span class="mini-w"><b>0%</b>비·눈 없음</span>
+      <span class="mini-w"><b>21%</b>밤 눈날림</span>
     </div>
   </article>
 
   <article class="sum">
     <button class="sum-head" type="button" data-part="olive" aria-haspopup="dialog">
       <span class="sum-ico" aria-hidden="true">🎉</span>
-      <span class="sum-tit">새해·연말<em>2027/01/01 금 · 1일 남음 · 연말 12/31 D-DAY · 제주 2일차</em></span>
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2027-01-01">D-1</span>
+      <span class="sum-tit">새해·연말<em>2027/01/01 금 · 새해 D-DAY · 제주 귀경 D-DAY(~15시)</em></span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F" data-dday="2027-01-01">D-DAY</span>
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
-    <p class="oy-row"><span class="oy-period">2027년 1월 1일 금요일 · 새해</span></p>
+    <p class="oy-row"><span class="oy-period">2027년 1월 1일 금요일 · 새해 첫날</span></p>
     <p class="oy-big">01.01 <b>금</b></p>
     <div class="tags" style="margin-top:2px;">
-      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">새해 <span data-dday="2027-01-01">D-1</span></span>
-      <span class="tag">연말 <span data-dday="2026-12-31">D-DAY</span></span>
-      <span class="tag">제주 2박 3일 12/30~1/1 <span data-dday="2027-01-01">D-1</span></span>
+      <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F">새해 <span data-dday="2027-01-01">D-DAY</span></span>
+      <span class="tag">제주 2박 3일 12/30~1/1 · 귀경 <span data-dday="2027-01-01">D-DAY</span></span>
+      <span class="tag">연말 12/31 · 지났어</span>
       <span class="tag">크리스마스 12/25 · 지났어</span>
       <span class="tag">생일 12/24 · 지났어</span>
     </div>
     <div class="caution">
       <span aria-hidden="true">🎉</span>
-      <span>제주 2일차 — 오늘 밤(18~24시) 제주도 강풍 예비특보(순간풍속 70km/h↑), 1/1 제주공항 아침 눈·강풍(44~45km/h)으로 항공편 차질 가능성. 귀경은 1/1 오후 3시경 — 운항정보 미리 확인해</span>
+      <span>새해 첫날이자 제주 귀경 D-DAY — 오후 3시경 이스타항공 제주→김포. 제주공항 눈·강풍(50km/h)에 강풍·급변풍 특보(21시까지), 오전 사전결항 28편 — ZE214(14:45)·ZE252(15:15) 07:13 기준 정상 '수속중'이지만 출발 전 운항정보 꼭 확인해</span>
     </div>
   </article>
 
@@ -1387,17 +1387,17 @@
       <span class="sum-go" aria-hidden="true">›</span>
     </button>
     <ul class="memo-sm">
-      <li><span class="b" aria-hidden="true"></span><span>2일차(12/31) 산방산 근처 숙소 확정<em>케니스테이 4.4만~ · 그랜드메르 4.6만~ · 담모라 5.4만~ · 르메인 6.2만~ — 1일차 도두트로피칼펜션(제주시 도리중길 25)은 완료 · 오늘 밤 제주도 강풍 예비특보(순간풍속 70km/h↑)라 늦기 전에 잡아야 해</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>산방산 탄산온천 — 방문 전 전화 확인<em>실내 06~23시 · 노천 10~22시 연중무휴 안내 · 방문 전 064-792-8300 확인 추천</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>이고의원 — 팔자필러 연말 프로모션 오늘 마감<em>압구정 이고의원 · 1cc 국산 35만·수입 45만(부가세 별도) · 오늘(12/31) 10~20시 — 여행 중이라 방문이 어렵다면 전화 문의 02-2135-5821</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/31 07:20 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>제주 귀경 항공편 실시간 확인<em>ZE214 14:45 · ZE252 15:15 — 07:13 기준 둘 다 정상 '수속중' · 강풍·급변풍 특보(21시까지)라 변동 가능 · 이스타 국내선 3층 42~46번 카운터, 출발 30분 전 마감(탑승구 10분 전), 온라인 탑승권 전체 화면·신분증 원본</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>제주 한파·강풍·빙판길 조심<em>산지·중산간 대설주의보 · 제주 전역 강풍경보·주의보(제주시북부 등 2일 밤 해제 예고) · 한파주의보 · 렌터카 반납 여유 있게</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>서울 도착 시 한파 대비 따뜻하게<em>서울·경기도 한파주의보 발효 중(12/31 21시~) · 잠실 -13°(체감 -21°) / 최고 -6° · 김포공항 -12°(체감 -23°) 맑음</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 01.01 07:20 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
     </ul>
   </article>
 
   <footer>
     <span>Made by 재이 (ㅈ)</span>
     <span class="heart" aria-hidden="true">♥</span>
-    <span>12.31 07:15 스냅샷</span>
+    <span>01.01 07:20 스냅샷</span>
   </footer>
 
 </main>
@@ -1424,57 +1424,57 @@
           <span class="p-ico" aria-hidden="true">🌤️</span>
           <div>
             <h2 id="t-weather">오늘 날씨</h2>
-            <p class="p-meta">잠실동 · 12.31 07:15 기준</p>
+            <p class="p-meta">잠실동 · 01.01 07:20 기준</p>
           </div>
         </div>
 
         <div class="w-hero">
           <div>
-            <div class="w-big">-2<span>°</span><em>대체로 흐림</em></div>
-            <p class="w-feel">체감 -1°C · 낮 3° 눈 · 강수확률 65%</p>
+            <div class="w-big">-13<span>°</span><em>맑음</em></div>
+            <p class="w-feel">체감 -21°C · 낮 -6° 맑음 · 강수확률 0%</p>
           </div>
-          <span class="tag wet">눈 65%</span>
+          <span class="tag">맑음 0%</span>
         </div>
 
         <div class="metric">
-          <div><span>최저</span><b>-9°</b></div>
-          <div><span>최고</span><b>3°</b></div>
-          <div><span>습도</span><b>81%</b></div>
+          <div><span>최저</span><b>-13°</b></div>
+          <div><span>최고</span><b>-6°</b></div>
+          <div><span>습도</span><b>52%</b></div>
         </div>
 
         <div class="block">
-          <p class="block-tit">미세먼지 <span class="tag">PM10 보통</span> <span class="tag">PM2.5 보통</span></p>
+          <p class="block-tit">미세먼지 <span class="tag ok">PM10 좋음</span> <span class="tag ok">PM2.5 좋음</span></p>
           <div class="bar-row">
             <span class="bar-lab">PM10</span>
-            <span class="bar"><i style="width:48%"></i></span>
-            <b>31</b>
+            <span class="bar"><i style="width:40%"></i></span>
+            <b>26</b>
           </div>
           <div class="bar-row">
             <span class="bar-lab">PM2.5</span>
-            <span class="bar"><i style="width:33%"></i></span>
-            <b>21</b>
+            <span class="bar"><i style="width:14%"></i></span>
+            <b>9</b>
           </div>
-          <p class="block-note" style="background:var(--blue-soft);color:var(--blue);">🙂 PM10 31 보통 · PM2.5 21 보통(1시간 기준 · 24시간 예측도 보통) · 송파구 06:00 관측 — 어제(26·14)보다 올라 보통 등급이야 · 내일(1/1) 서울 예보는 좋음 · 제주(도두동 13·6, 안덕면 10·5)는 둘 다 좋음</p>
+          <p class="block-note" style="background:var(--blue-soft);color:var(--blue);">🙂 PM10 26 좋음 · PM2.5 9 좋음(1시간 기준) · 24시간 예측은 보통 · 송파구 00:00 관측(아직 갱신 전) — 내일 서울 예보는 좋음</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">오늘 흐름</p>
-          <p class="day-note" style="margin:0;">07~08시 대체로 흐림 -2° → 09시 -1° → 10시 1° → 11시 2° → 12시 3° 흐림(6%) → 13시 3° 흐림 20% → 14시 2° 눈 39% → 15시 2° 눈 53% → 16시 2° 눈 49% → 17시 2° 흐림 25% → 18시 0° 흐림 7% → 19시 -1° → 20시 -3° 구름조금 → 21시 -5° 대체로 맑음 → 22시 -7° 맑음 → 23시 -8° 맑음 — 눈은 14~16시에 집중(최대 53%)되고 밤엔 맑아져. 바람은 낮 2~8km/h였다가 밤 20~22km/h로 강해져</p>
+          <p class="day-note" style="margin:0;">07~08시 맑음 -13° → 09시 -12° → 10시 -11° → 11시 -10° → 12시 -8° → 13시 -7° → 14~15시 -6°(최고) → 16~17시 대체로 맑음 -6° → 18시 -7° → 19시 구름조금 -7° → 20시 -8° → 21시 구름조금 -8° → 22~23시 대체로 흐림 -8° — 하루 종일 강수 0%, 바람은 아침 18~21km/h에서 밤엔 3~5km/h로 잦아들어</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
           <p class="block-tit">아침 · 저녁</p>
-          <p class="day-note" style="margin:0;">아침 -2°·체감 -1°·습도 81%·바람 동 3km/h · 해는 07:46에 뜨고 17:23에 져 — 낮 3°까지 오르고 13시부터 눈 가능성, 14~16시 집중(39~53%) · 여행 2일차야 — 오늘 밤부터 제주도 강풍 예비특보(순간풍속 70km/h↑), 1/1 귀경 전 운항정보 미리 확인해</p>
+          <p class="day-note" style="margin:0;">아침 -13°·체감 -21°·습도 52%·바람 NW 20km/h · 해는 07:46에 뜨고 17:23에 져 — 낮 최고 -6°에 머무는 강추위(서울·경기도 한파주의보 발효 중) · 오후 3시경 제주에서 김포로 귀경 — 김포공항 현재 -12°(체감 -23°), 도착 후 한파 대비 꼭 따뜻하게 입어</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">내일(금) 잠실 · 맑음 <span class="tag warn">강추위</span></p>
-          <p class="day-note" style="margin:0;">최저 -13° / 최고 -6° · 맑음 0% — 아침 05~09시 -13°, 낮 풍속 18~22km/h · 제주 귀경일: 제주공항 아침 눈·강풍(44~45km/h)으로 항공편 운항 차질 가능성 — 오후 3시경 출발, 운항정보 미리 확인</p>
+          <p class="block-tit">내일(토) 잠실 · 대체로 맑음 <span class="tag warn">강추위</span></p>
+          <p class="day-note" style="margin:0;">최저 -10° / 최고 -4° · 대체로 맑음 0% — 아침 07~08시 -9°, 낮 풍속 15~21km/h · 추위 이어짐</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">이번 주 12/31(목)~01/06(수) <span class="tag warn">추위</span></p>
-          <p class="day-note" style="margin:0;">잠실 목(오늘) -9° / 3° 눈 65%(14~16시 39~53% · 밤 풍속 22km/h) · 금(1/1) -13° / -6° 맑음 0%(아침 05~09시 -13° · 낮 풍속 18~22km/h) · 토(1/2) -10° / -3° 구름조금 0% · 일(1/3) -12° / -2° 구름조금(낮 0% · 밤 22%) · 월(1/4) -6° / 0° 눈 53% · 화(1/5) -9° / -2° 맑음 0% · 수(1/6) -9° / -3° 대체로 맑음 0% — 오늘 연말은 눈 65%, 새해 첫날은 -13° 강추위야</p>
+          <p class="block-tit">이번 주 01/01(금)~01/07(목) <span class="tag warn">강추위</span></p>
+          <p class="day-note" style="margin:0;">잠실 금(오늘) -13° / -6° 맑음 0%(체감 -21° · 낮 풍속 15~20km/h) · 토(1/2) -10° / -4° 대체로 맑음 0% · 일(1/3) -12° / -1° 눈날림 31%(낮 0% · 밤 21% · 22~23시 6%) · 월(1/4) -5° / 0° 눈날림 41%(새벽 00~01시 5% · 낮·밤 0%) · 화(1/5) -9° / -2° 맑음 0% · 수(1/6) -8° / -1° 눈 39%(10~14시 8~12%) · 목(1/7) -10° / -3° 맑음 0% — 오늘 새해 첫날은 체감 -21° 강추위, 주말도 영하권이야</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">AirKorea</a></p>
@@ -1486,33 +1486,21 @@
           <span class="p-ico" aria-hidden="true">🌧️</span>
           <div>
             <h2 id="t-trip">이번 주 날씨</h2>
-            <p class="p-meta">잠실동 · 12.31(목)~01.06(수) · 목 눈 65% · 새해 -13° · 밤 풍속 22km/h</p>
+            <p class="p-meta">잠실동 · 01/01(금)~01/07(목) · 금 맑음 -13° · 일 밤 눈날림 · 수 눈 39%</p>
           </div>
         </div>
 
         <div class="day next">
-          <span class="day-d">목</span>
-          <div class="day-body">
-            <p class="day-date">12/31 <span>오늘</span></p>
-            <p class="day-title">-9° / 3° · 눈 65%</p>
-            <div class="tags">
-              <span class="tag wet">눈 65%</span>
-              <span class="tag">연말 마지막 날 · 제주 2일차</span>
-            </div>
-            <p class="day-note">아침 -2° 대체로 흐림(체감 -1°, 습도 81%) / 낮 3° · 눈은 14~16시 집중(39~53%) · 밤 맑음 0% · 밤 풍속 22km/h · 일출 07:46 / 일몰 17:23 — 제주는 비·이슬비(도두동 12°/6° 94%, 산방산 10°/3° 97%), 밤 18~24시 강풍 예비특보(순간풍속 70km/h↑)</p>
-          </div>
-        </div>
-
-        <div class="day">
           <span class="day-d">금</span>
           <div class="day-body">
-            <p class="day-date">01/01</p>
+            <p class="day-date">01/01 <span>오늘</span></p>
             <p class="day-title">-13° / -6° · 맑음</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
               <span class="tag warn">강추위</span>
+              <span class="tag warn">한파주의보</span>
             </div>
-            <p class="day-note">새해 첫날 · 아침 05~09시 -13° · 낮 풍속 18~22km/h — 제주에서 오후 3시경 김포로 귀경, 제주공항 아침 눈·강풍(44~45km/h)으로 항공편 운항 차질 가능성 — 운항정보 사전 확인 필수</p>
+            <p class="day-note">새해 첫날 · 아침 -13° 맑음(체감 -21°, 습도 52%, 바람 NW 20km/h) / 낮 -6° · 하루 강수 0% · 일출 07:46 / 일몰 17:23 — 서울·경기도 한파주의보 발효 중(12/31 21시~) · 제주에서 오후 3시경 김포로 귀경, 제주공항 눈·강풍(50km/h)·강풍급변풍 특보(21시까지)</p>
           </div>
         </div>
 
@@ -1520,12 +1508,12 @@
           <span class="day-d">토</span>
           <div class="day-body">
             <p class="day-date">01/02</p>
-            <p class="day-title">-10° / -3° · 구름조금</p>
+            <p class="day-title">-10° / -4° · 대체로 맑음</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
               <span class="tag warn">강추위</span>
             </div>
-            <p class="day-note">아침 -10° / 낮 -3° · 구름조금 0% — 추위 이어짐</p>
+            <p class="day-note">아침 -9° / 낮 -4° · 대체로 맑음 0% · 낮 풍속 15~21km/h — 추위 이어짐</p>
           </div>
         </div>
 
@@ -1533,13 +1521,13 @@
           <span class="day-d">일</span>
           <div class="day-body">
             <p class="day-date">01/03</p>
-            <p class="day-title">-12° / -2° · 구름조금</p>
+            <p class="day-title">-12° / -1° · 눈날림 31%</p>
             <div class="tags">
               <span class="tag">낮 0%</span>
-              <span class="tag wet">밤 22%</span>
+              <span class="tag wet">밤 21%</span>
               <span class="tag warn">강추위</span>
             </div>
-            <p class="day-note">아침 -12° / 낮 -2° · 구름조금 — 낮은 비·눈 0%, 밤 22% 가능 · 추위 이어짐</p>
+            <p class="day-note">아침 -12° / 낮 -1° · 낮 구름조금 0%, 밤 대체로 흐림 21%(22~23시 눈날림 6%) — 일 최대 31%</p>
           </div>
         </div>
 
@@ -1547,11 +1535,12 @@
           <span class="day-d">월</span>
           <div class="day-body">
             <p class="day-date">01/04</p>
-            <p class="day-title">-6° / 0° · 눈 53%</p>
+            <p class="day-title">-5° / 0° · 눈날림 41%</p>
             <div class="tags">
-              <span class="tag wet">눈 53%</span>
+              <span class="tag wet">새벽 5%</span>
+              <span class="tag ok">낮·밤 0%</span>
             </div>
-            <p class="day-note">아침 -6° / 낮 0° · 눈 53%(낮 37% · 밤 0%) — 주 초반 눈</p>
+            <p class="day-note">아침 -5° / 낮 0° · 새벽 00~01시 눈날림 5% 이후 낮·밤 0%(구름조금) — 일 최대 41%</p>
           </div>
         </div>
 
@@ -1571,17 +1560,30 @@
           <span class="day-d">수</span>
           <div class="day-body">
             <p class="day-date">01/06</p>
-            <p class="day-title">-9° / -3° · 대체로 맑음</p>
+            <p class="day-title">-8° / -1° · 눈 39%</p>
+            <div class="tags">
+              <span class="tag wet">눈 39%</span>
+              <span class="tag wet">10~14시 8~12%</span>
+            </div>
+            <p class="day-note">아침 -8° / 낮 -1° · 10~14시 눈·눈날림 8~12%(낮 28% · 밤 0%) — 일 최대 39%</p>
+          </div>
+        </div>
+
+        <div class="day">
+          <span class="day-d">목</span>
+          <div class="day-body">
+            <p class="day-date">01/07</p>
+            <p class="day-title">-10° / -3° · 맑음</p>
             <div class="tags">
               <span class="tag ok">비·눈 0%</span>
             </div>
-            <p class="day-note">아침 -9° / 낮 -3° · 대체로 맑음 0% — 추위 이어짐</p>
+            <p class="day-note">아침 -10° / 낮 -3° · 맑음 0% — 추위 이어짐</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">제주 2박 3일 12/30~1/1 · 오늘 2일차 <span class="tag warn">강풍 예비특보</span></p>
-          <p class="day-note" style="margin:0;">제주시 도두동: 목 이슬비 12° / 6°(94% · 밤 21시부터 바람 40~45km/h) — PM10 13 좋음 · PM2.5 6 좋음 · 서귀포시 안덕면(산방산): 목 비 10° / 3°(97% · 밤 바람 32~38km/h) — PM10 10 좋음 · PM2.5 5 좋음 · 기상청 강풍 예비특보: 오늘 밤 18~24시 제주도 발효 예정(순간풍속 70km/h 이상) · 1/1 제주공항 아침 눈·강풍 44~45km/h → 항공편 운항 차질 가능성, 귀경은 오후 3시경 출발이니 운항정보 사전 확인 필수</p>
+          <p class="block-tit">제주 귀경 D-DAY · 오늘 15시경 <span class="tag warn">강풍·한파·대설</span></p>
+          <p class="day-note" style="margin:0;">제주공항: 눈 · 현재 1°C(체감 -14°C) · 바람 50km/h NW · 최고 6° / 최저 1° · 15시 2°C·바람 39km/h — 제주시 도두동: 눈 69%, 6° / 2°C, 바람 43km/h · 서귀포시 안덕면(산방산): 진눈깨비·눈날림 69%, 6° / 2°C, 바람 45km/h · 기상청 특보: 제주 전역 강풍경보·주의보(제주시북부 등 2일 밤 해제 예고), 산지·중산간 대설주의보, 한파주의보, 제주공항 강풍·급변풍 특보(1일 21시까지) · 항공편(07:13): 오전 사전결항 28·결항 16·지연 11편, 이스타 김포행 ZE214(14:45)·ZE252(15:15)는 07:13 기준 모두 정상 '수속중' — 변동 가능하니 실시간 확인 · 수속은 국내선청사 3층 42~46번 카운터, 출발 30분 전 마감(탑승구 10분 전), 온라인 탑승권 전체 화면·신분증 원본 필수</p>
         </div>
 
         <p class="src"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">&#xF8FF; Weather</a></p>
@@ -1593,34 +1595,34 @@
           <span class="p-ico" aria-hidden="true">🎉</span>
           <div>
             <h2 id="t-olive">새해·연말</h2>
-            <p class="p-meta">2027/01/01(금) · 새해 D-1 · 연말 12/31 D-DAY · 제주 2일차</p>
+            <p class="p-meta">2027/01/01(금) · 새해 D-DAY · 제주 귀경 D-DAY</p>
           </div>
         </div>
 
         <div class="block" style="margin-top:0;background:linear-gradient(155deg,#FFF6FA,#FFF);">
           <p class="oy-row"><span class="oy-period">2027.01.01 금</span></p>
-          <p class="oy-big">D-<b>1</b></p>
-          <p class="day-note" style="margin:-6px 0 11px;">12/31 기준 · 새해까지 1일, 연말은 오늘이야 · 제주 2박 3일은 2일차(12/30~1/1) — 크리스마스(12/25)와 생일(12/24)은 지났어</p>
+          <p class="oy-big">D-<b>DAY</b></p>
+          <p class="day-note" style="margin:-6px 0 11px;">01.01 기준 · 오늘은 2027년 새해 첫날이자 제주 2박 3일 마지막 날 — 오후 3시경 제주→김포 귀경 · 크리스마스(12/25)와 생일(12/24), 연말(12/31)은 지났어</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">새해 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2027-01-01">D-1</span></span></p>
-          <p class="day-note" style="margin:0;">2027/01/01 금 · 잠실 맑음 0% · 최저 -13° / 최고 -6° · 아침 05~09시 -13° · 낮 풍속 18~22km/h — 제주 귀경일(오후 3시경 출발)</p>
+          <p class="block-tit">새해 <span class="tag" style="background:#FFF1F6;border-color:#F7D3E2;color:#C2507F"><span data-dday="2027-01-01">D-DAY</span></span></p>
+          <p class="day-note" style="margin:0;">2027/01/01 금 · 잠실 맑음 0% · 최저 -13° / 최고 -6° · 체감 -21° · 서울·경기도 한파주의보 발효 중(12/31 21시~) · 김포공항 -12°(체감 -23°) 맑음·특보 없음(경기 김포시 강풍주의보 15~18시 해제 예고)</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">제주 2박 3일 · 오늘 2일차 <span class="tag"><span data-dday="2027-01-01">D-1</span></span></p>
-          <p class="day-note" style="margin:0;">12/30~1/1 · 1일차 도두트로피칼펜션(제주시 도리중길 25 · 공항 차 10분 · 24시간 실내 자쿠지) 완료 · 2일차(오늘) 산방산 근처 숙소 미정 — 케니스테이 4.4만~ · 그랜드메르 4.6만~ · 담모라 5.4만~ · 르메인 6.2만~ · 제주 날씨: 도두동 이슬비 12°/6° 94%·밤 21시부터 바람 40~45km/h, 안덕면(산방산) 비 10°/3° 97%·밤 바람 32~38km/h · 오늘 밤 18~24시 제주도 강풍 예비특보(순간풍속 70km/h↑) · 1/1 오후 3시경 귀경, 제주공항 아침 눈·강풍 44~45km/h로 항공편 운항 차질 가능성 — 운항정보 사전 확인 필수 · 산방산 탄산온천: 실내 06~23시·노천 10~22시(연중무휴 안내), 방문 전 064-792-8300 확인 추천</p>
+          <p class="block-tit">제주 2박 3일 · 귀경 D-DAY <span class="tag"><span data-dday="2027-01-01">D-DAY</span></span></p>
+          <p class="day-note" style="margin:0;">12/30~1/1 · 3일차(오늘) 오후 3시경 이스타항공 제주→김포 귀경 · 제주공항 눈 1°C(체감 -14°C)·바람 50km/h NW, 15시 2°C·39km/h · 도두동 눈 69% 6°/2°C·바람 43km/h, 안덕면(산방산) 진눈깨비·눈날림 69% 6°/2°C·바람 45km/h · 제주 전역 강풍경보·주의보(제주시북부 등 2일 밤 해제 예고), 산지·중산간 대설주의보, 한파주의보, 제주공항 강풍·급변풍 특보(1일 21시까지) · 항공편(07:13): 오전 사전결항 28·결항 16·지연 11편, ZE214(14:45)·ZE252(15:15)는 07:13 기준 정상 '수속중' — 실시간 변동 주의 · 수속: 국내선청사 3층 42~46번 카운터, 출발 30분 전 마감(탑승구 10분 전), 온라인 탑승권 전체 화면·신분증 원본 필수</p>
         </div>
 
         <div class="block" style="margin-top:10px;">
-          <p class="block-tit">연말 <span class="tag"><span data-dday="2026-12-31">D-DAY</span></span></p>
-          <p class="day-note" style="margin:0;">연말 12/31 목 · 잠실 -9° / 3° 눈 65%(14~16시 39~53% · 밤 맑음 0%, 밤 풍속 22km/h) — 연말 마지막 날 · 압구정 이고의원 팔자필러 연말 프로모션 오늘 마감(1cc 국산 35만·수입 45만, 부가세 별도, 오늘 10~20시)</p>
+          <p class="block-tit">연말 12/31 · 지났어</p>
+          <p class="day-note" style="margin:0;">어제(12/31)로 지나갔어 · 압구정 이고의원 팔자필러 연말 프로모션도 12/31 마감</p>
         </div>
 
         <div class="caution" style="background:var(--pink-soft);border-color:#F7D3E2;color:#A24C72;">
           <span aria-hidden="true">🎉</span>
-          <span>제주 2일차 — 오늘 밤 제주도 강풍 예비특보(순간풍속 70km/h↑) · 1/1 제주공항 아침 눈·강풍 44~45km/h로 항공편 차질 가능성 · 귀경 오후 3시경 출발, 운항정보 미리 확인 · 2일차 숙소 아직 미정</span>
+          <span>제주 귀경 D-DAY — ZE214(14:45)·ZE252(15:15) 07:13 기준 정상 '수속중'이지만 제주공항 강풍·급변풍 특보(21시까지)에 오전 사전결항 28편 · 눈·강풍으로 빙판길 조심, 렌터카 반납 여유 있게 · 서울 도착 시 체감 -21° 한파 대비</span>
         </div>
       </div>
 
@@ -1635,10 +1637,10 @@
         </div>
 
         <ul class="memo">
-      <li><span class="b" aria-hidden="true"></span><span>2일차(12/31) 산방산 근처 숙소 확정<em>케니스테이 4.4만~ · 그랜드메르 4.6만~ · 담모라 5.4만~ · 르메인 6.2만~ — 1일차 도두트로피칼펜션(제주시 도리중길 25)은 완료 · 오늘 밤 제주도 강풍 예비특보(순간풍속 70km/h↑)라 늦기 전에 잡아야 해</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>산방산 탄산온천 — 방문 전 전화 확인<em>실내 06~23시 · 노천 10~22시 연중무휴 안내 · 방문 전 064-792-8300 확인 추천</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>이고의원 — 팔자필러 연말 프로모션 오늘 마감<em>압구정 이고의원 · 1cc 국산 35만·수입 45만(부가세 별도) · 오늘(12/31) 10~20시 — 여행 중이라 방문이 어렵다면 전화 문의 02-2135-5821</em></span></li>
-      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 12/31 07:20 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>제주 귀경 항공편 실시간 확인<em>ZE214 14:45 · ZE252 15:15 — 07:13 기준 둘 다 정상 '수속중' · 강풍·급변풍 특보(21시까지)라 변동 가능 · 이스타 국내선 3층 42~46번 카운터, 출발 30분 전 마감(탑승구 10분 전), 온라인 탑승권 전체 화면·신분증 원본</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>제주 한파·강풍·빙판길 조심<em>산지·중산간 대설주의보 · 제주 전역 강풍경보·주의보(제주시북부 등 2일 밤 해제 예고) · 한파주의보 · 렌터카 반납 여유 있게</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>서울 도착 시 한파 대비 따뜻하게<em>서울·경기도 한파주의보 발효 중(12/31 21시~) · 잠실 -13°(체감 -21°) / 최고 -6° · 김포공항 -12°(체감 -23°) 맑음</em></span></li>
+      <li><span class="b" aria-hidden="true"></span><span>yujin-daily 401 풀기<em>Netlify Team protection — 01.01 07:20 확인도 401이라 폰에서 안 열려. 프로젝트 설정에서 끄면 바로 열려</em></span></li>
         </ul>
 
         <div class="caution" style="margin-top:12px;">
@@ -1660,35 +1662,35 @@
         <div class="brief-state">
           <i aria-hidden="true"></i>
           재이 가동 중
-          <small>12.31 07:15</small>
+          <small>01.01 07:20</small>
         </div>
 
         <ul class="digest">
           <li>
             <button type="button" data-part="weather">
               <span class="di" aria-hidden="true">🌤️</span>
-              <span class="dt">날씨<em>-2°C 대체로 흐림(체감 -1°) · 낮 3° 눈 65% · PM10 31 / PM2.5 21 보통</em></span>
+              <span class="dt">날씨<em>-13°C 맑음(체감 -21°) · 낮 -6° 강추위 · PM10 26 / PM2.5 9 좋음 · 한파주의보</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="trip">
               <span class="di" aria-hidden="true">🌧️</span>
-              <span class="dt">이번 주<em>목 눈 65% · 새해 -13° 맑음 · 제주 오늘 비 + 밤 강풍 예비특보 · 1/1 눈·강풍</em></span>
+              <span class="dt">이번 주<em>금 맑음 -13° · 토 -10~-4° · 일 밤 눈날림 21% · 수 눈 39% · 제주 강풍·대설·한파 특보</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="olive">
               <span class="di" aria-hidden="true">🎄</span>
-              <span class="dt">새해·연말<em>2027/01/01 금 · 새해 D-1 · 연말 D-DAY · 제주 2일차(12/30~1/1)</em></span>
+              <span class="dt">새해·연말<em>2027/01/01 금 · 새해 D-DAY · 제주 귀경 D-DAY(~15시)</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
           <li>
             <button type="button" data-part="memo">
               <span class="di" aria-hidden="true">🐶</span>
-              <span class="dt">체크 &amp; 메모<em>2일차 산방산 숙소 · 탄산온천 · 이고의원 오늘 마감 · 401</em></span>
+              <span class="dt">체크 &amp; 메모<em>제주 귀경 항공편 확인 · 한파·강풍·빙판길 · 서울 한파 대비 · 401</em></span>
               <span class="dg" aria-hidden="true">›</span>
             </button>
           </li>
